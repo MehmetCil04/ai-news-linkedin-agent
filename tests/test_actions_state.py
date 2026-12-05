@@ -11,6 +11,10 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "deploy" / "actions-state.sh"
 
+# conftest.py replaces subprocess.run with a stub during tests (no real claude calls);
+# keep the real one for git/gpg/bash.
+_RUN = subprocess.run
+
 pytestmark = pytest.mark.skipif(
     os.name != "posix" or not shutil.which("gpg") or not shutil.which("bash"),
     reason="bash + gpg gerekir (CI: Ubuntu)",
@@ -18,7 +22,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def sh(*args, cwd, env=None, check=True):
-    return subprocess.run(list(args), cwd=cwd, env=env, capture_output=True, text=True, check=check)
+    return _RUN(list(args), cwd=cwd, env=env, capture_output=True, text=True, check=check)
 
 
 @pytest.fixture
@@ -102,7 +106,7 @@ def test_state_branch_holds_only_ciphertext(repo, tmp_path):
     head = remote_branch(repo)
     names = sh("git", "ls-tree", "--name-only", head, cwd=repo).stdout.split()
     assert sorted(names) == ["README.md", "agent.db.gpg"]
-    blob = subprocess.run(["git", "show", f"{head}:agent.db.gpg"], cwd=repo, capture_output=True).stdout
+    blob = _RUN(["git", "show", f"{head}:agent.db.gpg"], cwd=repo, capture_output=True).stdout
     assert b"gizli taslak" not in blob and b"SQLite format" not in blob
 
 
