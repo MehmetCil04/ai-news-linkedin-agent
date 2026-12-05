@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from typing import Literal
 from pathlib import Path
@@ -14,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "settings.yaml"
 GLOSSARY_PATH = ROOT / "config" / "glossary.yaml"
 PROMPTS_DIR = ROOT / "prompts"
-DATA_DIR = ROOT / "data"
+# Durum (SQLite) klasörü. GitHub Actions'ta AGENT_DATA_DIR ile değiştirilir; durum çalışmalar
+# arasında şifreli olarak agent-state dalında saklanır (deploy/actions-state.sh).
+DATA_DIR = Path(os.environ.get("AGENT_DATA_DIR") or ROOT / "data")
 LOGS_DIR = ROOT / "logs"
 OUT_DIR = ROOT / "out"
 

@@ -1,0 +1,84 @@
+name: agent
+
+# The weekly run and the daily job on GitHub Actions instead of a local machine.
+# Setup (secrets, first run): docs/github-actions.md
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # weekly run: Monday 10:00 Istanbul (UTC+3)
+    - cron: "0 6 * * *"   # daily job: 09:00 Istanbul
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "agent command"
+        type: choice
+        options: ["run", "run --dry", "daily", "status"]
+        default: "run"
+
+# Runs share one state: never two at once, and a queued run waits instead of being cancelled
+concurrency:
+  group: agent-state
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # to commit the encrypted state to the agent-state branch
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      AGENT_DATA_DIR: ${{ github.workspace }}/data
+      STATE_PASSPHRASE: ${{ secrets.STATE_PASSPHRASE }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SHEET_ID: ${{ secrets.SHEET_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+
+      - name: Pick the command
+        id: cmd
+        env:
+          INPUT: ${{ inputs.command }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$INPUT" ]; then c="$INPUT"
+          elif [ "$SCHEDULE" = "0 7 * * 1" ]; then c="run"
+          else c="daily"; fi
+          echo "command=$c" >> "$GITHUB_OUTPUT"
+
+      - name: Restore state
+        id: pull
+        run: bash deploy/actions-state.sh pull "$AGENT_DATA_DIR"
+
+      - name: Google service account
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SA_JSON" ]; then
+            printf '%s' "$GOOGLE_SA_JSON" > "$RUNNER_TEMP/sa.json"
+            chmod 600 "$RUNNER_TEMP/sa.json"
+            echo "GOOGLE_SA_FILE=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+          fi
+
+      - name: agent ${{ steps.cmd.outputs.command }}
+        run: uv run agent ${{ steps.cmd.outputs.command }}
+
+      # Saved even when the run failed: the runs table lets the next run resume where it stopped
+      - name: Save state
+        if: always() && steps.pull.outcome == 'success'
+        run: |
+          if [ -f "$AGENT_DATA_DIR/agent.db" ]; then
+            bash deploy/actions-state.sh push "$AGENT_DATA_DIR"
+          fi
+
+      # Logs only: out/ holds draft posts, and artifacts of a public repo are readable by others
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ github.run_id }}
+          path: logs/
+          retention-days: 14
+          if-no-files-found: ignore
