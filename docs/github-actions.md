@@ -8,7 +8,7 @@ yerine geçer; ikisini birlikte açma, yoksa durum iki yerde ayrı ayrı ilerler
 |---|---|---|
 | `schedule` | Pazartesi 07:00 UTC (10:00 İstanbul) | `agent run` (bu hafta zaten çalışıldıysa hemen çıkar) |
 | `schedule` | Her gün 06:00 UTC (09:00 İstanbul) | `agent daily` |
-| `workflow_dispatch` | Elle (Actions → agent → Run workflow) | `run`, `run --dry`, `daily` ya da `status` |
+| `workflow_dispatch` | Elle (Actions → agent → Run workflow) | `run`, `run --dry`, `daily`, `status` ya da `telegram test` |
 
 GitHub, zamanlanmış işleri yoğun saatlerde birkaç dakika ile bir saat kadar geciktirebilir. Repoda 60 gün
 hiç etkinlik olmazsa zamanlanmış iş kendiliğinden durur; Actions sekmesinden yeniden açılır.
@@ -61,6 +61,8 @@ Notlar:
 2. Actions → **agent** → **Run workflow** → `run --dry`.
 3. İş yeşilse `agent-state` dalı oluşur (içinde yalnızca `agent.db.gpg` ve `README.md`).
 4. Ardından `status` ile durumun bir sonraki çalışmaya taşındığını kontrol et: son çalışma listede görünmeli.
+   `run --dry` Telegram'a ve tabloya hiçbir şey göndermez; bot ayarını `telegram test` ile dene (deneme
+   mesajı gelmeli).
 5. Canlı çalışma için `SHEET_ID` ve `GOOGLE_SA_JSON` ekleyip yerel systemd zamanlayıcılarını kapat:
    `./deploy/install.sh --remove`.
 
