@@ -177,23 +177,25 @@ llm:
     # Bir çalışmadaki grupların aynı modelle puanlanması da önemli: modeller aynı habere 2 vs 8 verebiliyor.
     # Puanlama basit sınıflandırma: Haiku yeterli, hızlı ve abonelik limitinden az düşer.
     # Yazım ve doğrulama Sonnet'te kalır (Türkçe kalitesi ve iddia kontrolü).
+    # 2026-12-05: nemotron-3-super, laguna-s-2.1 ve cohere/north-mini-code OpenRouter'dan kalktı
+    # (ilk Actions çalışmasında 404); yerlerine hâlâ sunulan ücretsiz modeller kondu.
     score:
       - claude/haiku
-      - nvidia/nemotron-3-super-120b-a12b:free
       - nvidia/nemotron-3.5-lightning:free
       - google/gemma-4-26b-a4b-it:free
+      - nvidia/nemotron-3.5-super-vl:free
     # Yazım sırası 2026-10-14 karşılaştırmasına göre (out/karsilastirma-20261014-1529.md):
     # Ultra en iyi Türkçe; Gemma o gün hep 429 verdi, denenemedi; Laguna hızlı ama kısa yazıyor.
     write:
       - claude/sonnet
       - nvidia/nemotron-3-ultra-550b-a55b:free
       - google/gemma-4-31b-it:free
-      - poolside/laguna-s-2.1:free
-      - nvidia/nemotron-3-super-120b-a12b:free
+      - nvidia/nemotron-3.5-super-vl:free
     # Doğrulama, yazımı yapan modelden farklı bir modelle yapılır (kodda zorlanır): Sonnet yazar,
     # Haiku denetler. 16.10: farklı aile kuralıyla iş Cohere'e kalıyordu (9 çağrı 10,7 dk, bozuk JSON).
     verify:
       - claude/haiku
       - google/gemma-4-31b-it:free
-      - cohere/north-mini-code:free
-      - poolside/laguna-s-2.1:free
+      - google/gemma-4-26b-a4b-it:free
+      - nvidia/nemotron-3.5-super-vl:free
+      - nvidia/nemotron-3.5-lightning:free
