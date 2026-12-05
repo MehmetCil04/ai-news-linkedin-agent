@@ -11,7 +11,7 @@ on:
       command:
         description: "agent command"
         type: choice
-        options: ["run", "run --dry", "daily", "status"]
+        options: ["run", "run --dry", "daily", "status", "telegram test"]
         default: "run"
 
 # Runs share one state: never two at once, and a queued run waits instead of being cancelled
