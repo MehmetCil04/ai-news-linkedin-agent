@@ -4,6 +4,14 @@
 >
 > Python 3.12 · uv · SQLite · systemd timers · Claude Code CLI as the primary model with OpenRouter fallbacks · Google Sheets API · Telegram Bot API · Make. Resumable runs, per-role model fallback, every LLM call logged. Running cost: $0/month. Tested offline (66 tests, no network or model calls). Runs on Linux. The rest of this README is in Turkish.
 
+## Status and roadmap
+
+This project is still being developed. Planned work is tracked in [issues](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues):
+
+- [#1](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues/1) CI: run the test suite on Ubuntu
+- [#2](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues/2) Run the weekly job on GitHub Actions instead of a local machine
+- [#3](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues/3) Feed monthly LinkedIn engagement back into the scoring weights
+
 ---
 
 # LinkedIn Yapay Zekâ Haber Agent'ı
