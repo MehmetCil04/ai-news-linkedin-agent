@@ -10,7 +10,7 @@ This project is still being developed. Planned work is tracked in [issues](https
 
 - [#1](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues/1) CI: run the test suite on Ubuntu
 - [#2](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues/2) Run the weekly job on GitHub Actions instead of a local machine (done: [docs/github-actions.md](docs/github-actions.md))
-- [#3](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues/3) Feed monthly LinkedIn engagement back into the scoring weights
+- [#3](https://github.com/MehmetCil04/ai-news-linkedin-agent/issues/3) Feed monthly LinkedIn engagement back into the scoring weights (done: [docs/etkilesim-geri-bildirimi.md](docs/etkilesim-geri-bildirimi.md))
 
 ---
 
@@ -25,6 +25,7 @@ kaynakla doğrular ve Google Sheets'e koyar. Editör tabloda onaylar; onaylı ta
 - Hesap kurulumları: [docs/kurulum.md](docs/kurulum.md)
 - Make senaryosu: [docs/make-senaryosu.md](docs/make-senaryosu.md)
 - GitHub Actions'ta çalıştırma (bilgisayar kapalıyken): [docs/github-actions.md](docs/github-actions.md)
+- Etkileşim verisiyle puanlama ağırlıklarını ayarlama (ayda bir): [docs/etkilesim-geri-bildirimi.md](docs/etkilesim-geri-bildirimi.md)
 
 **Durum (2026-10-15):** Aşama 1–6 tamam ve canlıda denendi (5 taslak tabloya geldi, Telegram
 bildirimi geldi). Zamanlayıcılar canlı modda kurulu. Make senaryosu LinkedIn adımı olmadan test

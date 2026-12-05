@@ -25,6 +25,8 @@ sheets_app = typer.Typer(no_args_is_help=True, help="Google Sheets komutları")
 app.add_typer(sheets_app, name="sheets")
 telegram_app = typer.Typer(no_args_is_help=True, help="Telegram komutları")
 app.add_typer(telegram_app, name="telegram")
+engagement_app = typer.Typer(no_args_is_help=True, help="LinkedIn etkileşimi -> puanlama ağırlıkları (ayda bir)")
+app.add_typer(engagement_app, name="engagement")
 
 LOG_KEEP_DAYS = 56
 
@@ -438,3 +440,48 @@ def models_list() -> None:
 
 if __name__ == "__main__":
     app()
+
+
+@engagement_app.command("import")
+def engagement_import(
+    path: str = typer.Argument(..., help="LinkedIn sayfa analitiğinden dışa aktarılan gönderi CSV'si"),
+    month: str = typer.Option("", help="Ölçüm ayı YYYY-MM (boşsa bu ay)"),
+) -> None:
+    """Yayınlanan postların etkileşimini içe aktarır; postlar yayin_linki ile taslaklara eşlenir."""
+    from pathlib import Path
+
+    from agent.pipeline import feedback
+
+    rows = feedback.parse_csv(Path(path).read_text(encoding="utf-8-sig", errors="replace"))
+    stats = feedback.import_rows(open_store(), rows, month or None)
+    typer.echo(f"{stats['satir']} satır: {stats['eslesen']} taslakla eşleşti, {stats['eslesmeyen']} eşleşmedi"
+               f" (yayin_linki boş ya da farklı), {stats['bagsiz']} satırda gönderi bağlantısı okunamadı.")
+
+
+@engagement_app.command("weights")
+def engagement_weights(
+    apply: bool = typer.Option(False, "--apply", help="Öneriyi config/settings.yaml'a yaz (git diff ile incele)"),
+    min_posts: int = typer.Option(0, help="Öneri için gereken en az post (0: varsayılan)"),
+) -> None:
+    """Etkileşim ile kriter puanları arasındaki ilişkiden ağırlık önerisi çıkarır (rapor: out/)."""
+    from agent.config import CONFIG_PATH, OUT_DIR
+    from agent.pipeline import feedback
+
+    store, s = open_store(), get_settings()
+    data = feedback.samples(store)
+    p = feedback.propose(s.scoring.weights, data, min_posts=min_posts or feedback.MIN_POST)
+    month = datetime.now().strftime("%Y-%m")
+    path = feedback.write_report(OUT_DIR, month, feedback.report(p, data, month))
+    typer.echo(f"Rapor: {path}")
+    for k in feedback.CRITERIA:
+        typer.echo(f"  {k:<12} {p.old[k]:.3f} -> {p.new[k]:.3f}  (r={p.corr[k]:+.2f})")
+    if not p.enough:
+        typer.secho(f"Veri yetersiz ({p.n} post); ağırlıklar değişmedi.", fg="yellow")
+        return
+    if apply:
+        CONFIG_PATH.write_text(feedback.apply_to_settings(CONFIG_PATH.read_text(encoding="utf-8"), p.new),
+                               encoding="utf-8")
+        feedback.record_history(store, month, p)
+        typer.secho("settings.yaml güncellendi; `git diff config/settings.yaml` ile bakıp commit et.", fg="green")
+    else:
+        typer.echo("Uygulamak için: agent engagement weights --apply")
