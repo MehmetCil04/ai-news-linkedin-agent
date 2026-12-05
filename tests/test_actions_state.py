@@ -40,7 +40,7 @@ def repo(tmp_path):
 
 
 def env(**extra):
-    return dict(os.environ, STATE_PASSPHRASE="test-passphrase", **extra)
+    return {**os.environ, "STATE_PASSPHRASE": "test-passphrase", **extra}
 
 
 def state(cmd, repo, data, **extra):
