@@ -1,0 +1,8 @@
+[Unit]
+Description=LinkedIn yapay zeka haber agent'i - haftalik calisma
+
+[Service]
+Type=oneshot
+WorkingDirectory=@PROJECT@
+ExecStart=@PROJECT@/.venv/bin/agent run @RUN_ARGS@
+TimeoutStartSec=3h

@@ -1,0 +1,8 @@
+[Unit]
+Description=LinkedIn agent - gunluk toplama, Sheets senkronizasyonu ve onay hatirlatmasi
+
+[Service]
+Type=oneshot
+WorkingDirectory=@PROJECT@
+ExecStart=@PROJECT@/.venv/bin/agent daily
+TimeoutStartSec=20min

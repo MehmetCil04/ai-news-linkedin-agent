@@ -1,0 +1,754 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/p+A9QJAjaEw1VUWi2YpLQJAQ0T8</id>
+  <title>arXiv Query: search_query=(cat:cs.CV OR cat:cs.RO) AND (abs:"machine vision" OR abs:"defect detection" OR abs:"visual inspection" OR abs:"industrial inspection" OR abs:"quality inspection" OR abs:"anomaly detection" OR abs:"surface defect" OR abs:"industrial" OR abs:"manufacturing" OR abs:"bin picking") AND submittedDate:"202610071258 TO 202610141258"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-10-14T12:58:58Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(cat:cs.CV+OR+cat:cs.RO)+AND+((abs:%22machine+vision%22+OR+(abs:%22defect+detection%22+OR+(abs:%22visual+inspection%22+OR+(abs:%22industrial+inspection%22+OR+(abs:%22quality+inspection%22+OR+(abs:%22anomaly+detection%22+OR+(abs:%22surface+defect%22+OR+(abs:%22industrial%22+OR+(abs:%22manufacturing%22+OR+abs:%22bin+picking%22)))))))))+AND+submittedDate:%22202610071258+TO+202610141258%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>28</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.18295v1</id>
+    <title>Robust Logical Anomaly Detection under Capture Shifts via Synthetic Anomalies</title>
+    <updated>2026-10-13T12:42:12Z</updated>
+    <link href="https://arxiv.org/abs/2610.18295v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.18295v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Detectors of logical anomalies, such as missing, extra or wrongly combined parts, usually score a test image by its distance from normal (good) images. They achieve near-perfect image-level AUROC on standard industrial anomaly detection benchmarks such as MVTec LOCO, but their robustness to changes in capture conditions remains largely unexamined. Under a heterogeneous perturbation protocol in which each test image is randomly kept unaltered or subjected to a brightness reduction or a zoom-out transformation, the normal-reference methods we tested lose 9.7 to 34.1 AUROC points, and two of the strongest, CSAD and SALAD, fall from 97.7% and 96.4% to 68.1% and 62.3%. We propose a framework in which a classifier, trained on normal images and on synthetic anomalies, scores a test image without comparing it with normal data. From a short description of each product, a language model derives anomaly types and editing instructions, an image editor applies them to normal images, and the classifier learns to separate the edited images from automatically discovered normal sub-modes. With its full training recipe, the framework reaches 94.9% AUROC on clean images, 1.5 to 2.8 points below SALAD and CSAD, and 94.1% under the perturbation protocol. Trained without brightness or zoom-out augmentation, so that neither test perturbation occurs in training, it still reaches 92.5% (93.2% clean). These results suggest that clean benchmark scores can hide a strong sensitivity to capture conditions, and that learning the decision from both normal images and rule violations may reduce it.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-13T12:42:12Z</published>
+    <arxiv:comment>42 pages, 10 figures, 15 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ufuk Efe</name>
+    </author>
+    <author>
+      <name>Alptekin Temizel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.17651v1</id>
+    <title>Code2Worlds-2: Physically Plausible Agent Harness for Embodied World Simulation</title>
+    <updated>2026-10-13T03:30:40Z</updated>
+    <link href="https://arxiv.org/abs/2610.17651v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.17651v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent coding large language models (LLMs) can synthesize dynamic 4D worlds from natural language, but the resulting content remains a visual artifact. It lacks physical semantics such as the collision geometry, mass, friction, inertia, and joint structure, required to enable it to simulate the physical world, and its dynamics are scripted to look plausible rather than designed to execute. What is needed is an executable world: one that a physics engine can load and step, resolving contact physically. We present Code2Worlds-2, an extension of Code2Worlds that turns 4D world generation into an embodied world simulation. We keep the original dual-stream generation pipeline intact and append two modules. First, a SimReady Scene Compiler that turns a generated visual scene into a simulator-compatible representation: it assigns collision meshes via convex decomposition, estimates physical attributes with a vision-language model, infers a lightweight support graph, instantiates the engine's contact, friction, and dynamics constraints, and applies a gravity settling pass, before exporting the scene as MuJoCo MJCF. Second, a Simulator-in-the-Loop 4D Refiner that implements an automated agent harness-a compile, simulate, critique and refine loop-that converts visual dynamics into executable rigid and articulated dynamics and evolves the physical settings rather than only the code, replacing the purely visual motion critic with a simulator critic that inspects penetration depth, collision pairs, stability, contact forces, joint limits, and robot reachability. We further propose SimCode4D, a state-based benchmark with five task templates for evaluating embodied simulation. Experiments on SimCode4D and across natural, indoor, industrial, urban, and service scenes show that Code2Worlds-2 produces physically plausible, simulator-compatible, and robot-interactable scenes.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-13T03:30:40Z</published>
+    <arxiv:comment>Code: https://github.com/AIGeeksGroup/Code2Worlds-2, Website: https://aigeeksgroup.github.io/Code2Worlds-2</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Haoyu Zhang</name>
+    </author>
+    <author>
+      <name>Siming Li</name>
+    </author>
+    <author>
+      <name>Zeyu Zhang</name>
+    </author>
+    <author>
+      <name>Yi Zhang</name>
+    </author>
+    <author>
+      <name>Tat-Seng Chua</name>
+    </author>
+    <author>
+      <name>Hao Tang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16471v1</id>
+    <title>Auditing Observation-Quality Shortcuts in the Evaluation of Person-Centered Motion for Video Anomaly Detection</title>
+    <updated>2026-10-12T09:24:55Z</updated>
+    <link href="https://arxiv.org/abs/2610.16471v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16471v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Video anomaly detection (VAD) identifies deviations from normal patterns, but such deviations do not necessarily correspond to safety-critical events. We focus on human-centered emergencies and violence and investigate whether motion-based anomaly discrimination reflects task-relevant motion information or observation-quality differences arising from person detection, pose estimation, and tracking. We introduce an observation-quality-aware evaluation framework that combines quality diagnostics, quality balancing, motion orthogonalization, and robustness analyses. On human-centered categories of UCF-Crime, quality-only features match or exceed the discrimination of multi-cue motion in the original cohort, revealing a strong observation-quality shortcut. After cardinality matching brings all 11 measured quality variables below a prespecified marginal balance threshold, multi-cue motion consistently outperforms quality-only features across Logistic Regression, Random Forest, and RBF-SVM, yielding ROC-AUC gains of 0.046-0.141. Because nonlinear quality-only prediction remains above chance after matching, we interpret this result as additional discrimination beyond measured marginal quality rather than as evidence of quality-free or causal motion understanding. These findings show that high VAD performance should not be interpreted as evidence of abnormal-motion modeling without auditing the reliability of the person-observation pipeline. Our study provides a systematic protocol for evaluating observation-quality shortcuts and for assessing whether motion-based discrimination survives explicit control of detection, pose-estimation, and tracking reliability.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T09:24:55Z</published>
+    <arxiv:comment>9 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chaehyun Kim</name>
+    </author>
+    <author>
+      <name>Changwon Lim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16425v1</id>
+    <title>Federated Coreset Subsampling for Distributed Memory Banks</title>
+    <updated>2026-10-12T08:54:41Z</updated>
+    <link href="https://arxiv.org/abs/2610.16425v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16425v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In real-world scenarios, industrial processes can span multiple factories and goods are often produced at multiple sites, leading to a shared yet non-identical distribution of data across locations. To address this, we propose two federated approaches for i) combining existing coresets (Double Subsampling) and ii) creating new coresets (Federated Subsampling) in a distributed anomaly detection setting. In particular, we adapt the memory bank based PatchCore algorithm to a federated setting, resulting in increased cold-start performance, resilience to domain- and sensor-shift, and resilience to unreliable actor participation, a common problem in classical, network based federated learning strategies.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T08:54:41Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Jason Witzemann</name>
+    </author>
+    <author>
+      <name>Daniel Pröll</name>
+    </author>
+    <author>
+      <name>Sebastian Hegenbart</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16398v1</id>
+    <title>LABIT: Long-Horizon Robotic Assembly Benchmark for Industrial Tasks</title>
+    <updated>2026-10-12T08:40:04Z</updated>
+    <link href="https://arxiv.org/abs/2610.16398v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16398v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robot learning has undergone significant advancements in the domain of compliant control and robotic assembly. The development of novel methodologies has transcended the capacity to address discrete tasks, such as grasping or inserting, and has evolved to encompass the comprehensive construction of entire assemblies. Conventional benchmarks, which are predominantly focused on single tasks, are no longer adequate to address the complexity and interconnected nature of modern manufacturing processes. Consequently, the necessity for benchmarks to encompass a broader spectrum of assembly and subassembly steps is becoming apparent. In light of these developments, we propose LABIT, an industrial robotic assembly benchmark for long-horizon manipulation. This benchmark encompasses DIN-norm assembly tasks, including screwing, placing, inserting, and snapping, under both high and low tolerance conditions. The successive nature of these assembly steps implies that prior errors can influence subsequent manipulation. Consequently, this benchmark is particularly relevant for assessing the robustness of intelligent robotic systems. The proposed benchmarking protocols and novel performance metric, based on a taxonomy of assembly complexity in conjunction with the comprehensive list of parts and their corresponding CAD models, serve as essential tools for research and development in the field. To provide a baseline, we evaluate the benchmark using traditional force-position control and report reliability and score metrics per primitive, subtask, assembly category, and subassembly. Accompanying data is available at https://irp-hka.github.io/robotic-assembly-benchmark/.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T08:40:04Z</published>
+    <arxiv:comment>This work has been submitted to an Elsevier journal for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Constantin Schempp</name>
+    </author>
+    <author>
+      <name>Christian Friedrich</name>
+    </author>
+    <author>
+      <name>Luca Kofler</name>
+    </author>
+    <author>
+      <name>Laura Suhm</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16324v1</id>
+    <title>Anomaly-Guided Observation and Two-Level Semantic Feedback for Training-Free Video Anomaly Analysis</title>
+    <updated>2026-10-12T07:43:45Z</updated>
+    <link href="https://arxiv.org/abs/2610.16324v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16324v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Training-free language-based video anomaly detection (VAD) uses frozen vision--language models (VLMs) and large language models (LLMs) to localize abnormal events without task-specific model-weight optimization. Existing approaches increasingly exploit broader temporal and semantic context, yet generic context does not necessarily foreground abnormal events or specify how video-level semantics should modify local anomaly scores. We introduce a training-free semantic feedback framework that uses VAD-guided active observation for video anomaly understanding (VAU) and returns the resulting anomaly-focused description to refine temporal detection. Starting from an upstream anomaly-score curve, we adapt reasoning-based iterative frame selection: high-score regions seed the observations, and anomaly scores together with VLM relevance assessments guide subsequent temporal exploration. A frozen video-language model generates a single open-ended anomaly description from the selected frames. The description is returned through two complementary feedback levels: video-level feedback determines whether the score distribution should be suppressed, preserved, or sharpened, with selective visual rechecking, while local feedback retrieves event-related windows and promotes scores only after target-local visual verification. All model weights remain frozen, and feedback is applied once without regenerating the description. On the HIVAU video-summary evaluations of UCF-Crime and XD-Violence, VAD-guided observation improves GPT-rated reasonability, detail, and consistency over the matched CLIP-guided variant. For VAD, semantic feedback improves the re-evaluated upstream detector from 84.36% to 86.25% AUC on UCF-Crime and from 68.07% to 72.58% AP on XD-Violence, where the final AUC is 91.74%.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T07:43:45Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hangil Park</name>
+    </author>
+    <author>
+      <name>Seungheon Kim</name>
+    </author>
+    <author>
+      <name>Tae-Kyun Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16308v1</id>
+    <title>PACE: Temporal-Role Tactile Conditioning for Chunk-Based Insertion Policies</title>
+    <updated>2026-10-12T07:35:21Z</updated>
+    <link href="https://arxiv.org/abs/2610.16308v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16308v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Contact-rich insertion requires robots to combine visual alignment with tactile adjustment. However, existing visuotactile chunk-based policies collapse tactile feedback into a single generation-time fusion pathway, leaving persistent contact states, abrupt contact events, and future contact consequences implicitly modeled in a single representation. We present PACE (Phase-Aware Contact-Event Conditioning), a temporal-role tactile conditioning framework for chunk-based insertion policies. PACE organizes a shared tactile stream into three temporal roles: persistent contact states condition action-chunk generation, abrupt contact events correct the generated chunk, and contact-consequence prediction shapes action representations during training. This design preserves chunk-level action continuity while assigning distinct pathways to different temporal roles of contact feedback. Across five real-robot insertion tasks, PACE achieves an average success rate of 90.7%, outperforming vision-only and generation-time tactile-fusion baselines by over 44 percentage points; on the ManipulationNet benchmark, PACE maintains 88.7% success across six geometry-clearance configurations, including an industrial-grade 0.1-mm clearance. Ablations confirm the complementary contributions of the three temporal roles, mechanistic analyses show that PACE separates normal insertion progress from contact events requiring immediate correction, and cross-signal and cross-architecture experiments indicate that this temporal-role principle extends across different physical feedback signals and policy backbones. Videos and materials are available at https://pace-insertion.github.io/.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T07:35:21Z</published>
+    <arxiv:comment>Accepted at CoRL 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Zhiyuan Chen</name>
+    </author>
+    <author>
+      <name>Shixiong Xu</name>
+    </author>
+    <author>
+      <name>Shuai Chen</name>
+    </author>
+    <author>
+      <name>Yangwei You</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16299v1</id>
+    <title>Learning Temporal Evidence Selection for Video Anomaly Understanding</title>
+    <updated>2026-10-12T07:26:31Z</updated>
+    <link href="https://arxiv.org/abs/2610.16299v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16299v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Video anomaly understanding (VAU) aims to generate language-level interpretations of anomalous events in long videos, requiring visual evidence that supports explanation beyond anomaly detection alone. Existing VAU pipelines commonly rely on anomaly-centric or predefined temporal sampling strategies, which efficiently emphasize suspicious moments but overlook contextual cues, object interactions, and temporally distributed evidence needed for reasoning. Motivated by recent progress in learnable temporal selection for long-video question answering, we revisit VAU temporal sampling as a downstream-aligned evidence selection problem. We introduce the semantic-conditioned Temporal Sampling Q-Former that learns to select temporal visual evidence through the VAU generation objective. Since generic VAU prompts provide weak video-specific guidance, we condition the sampler on CLIP-embedded object tags automatically extracted from the input video. These tags are used only for temporal evidence selection and are not appended to the LLM generation prompt, separating sampler conditioning from prompt augmentation. The proposed sampler operates in visual-token space, computes soft temporal selection weights from frame-level representations, and merges duplicated selections before response generation. Experiments on HIVAU-70K show that our model achieves the best performance among the compared fine-tuned models, while ablations demonstrate that learnable temporal sampling improves over fixed anomaly-focused sampling and that CLIP-embedded object-tag conditioning further improves over generic-prompt conditioning. Our results suggest that temporal sampling in VAU should be aligned with explanation-oriented evidence utility rather than anomaly saliency alone.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T07:26:31Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hangil Park</name>
+    </author>
+    <author>
+      <name>Seungheon Kim</name>
+    </author>
+    <author>
+      <name>Tae-Kyun Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16287v1</id>
+    <title>ProGAN-Based Synthetic Image Generation for Industrial Visual Inspection of Metallic Parts</title>
+    <updated>2026-10-12T07:14:09Z</updated>
+    <link href="https://arxiv.org/abs/2610.16287v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16287v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automated visual inspection is essential for efficient repair and recycling of metallic components. AI-based defect detection is a strong fit. However, it is often constrained by scarce, low-diversity training data. To address this gap, we study Generative AI-driven synthetic image generation using Progressive Growing GANs (ProGAN). We implement a ProGAN pipeline with Wasserstein loss and gradient penalty and evaluate key hyperparameters on two public datasets, MVTec AD (metal nut) and MPDD (tube). As a result, training remained stable and the model yielded realistic images. These images can augment training data, improve robustness, and reduce the cost of collecting rare defects.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T07:14:09Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hossein Omid Beiki</name>
+    </author>
+    <author>
+      <name>Sepehr Asgari</name>
+    </author>
+    <author>
+      <name>Oliver Petrovic</name>
+    </author>
+    <author>
+      <name>Christian Brecher</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16199v1</id>
+    <title>MSC: Multi-Stage Caster-aware Control Framework with Uncertainty-Aware NMPC and RL-based Execution Layer</title>
+    <updated>2026-10-12T05:29:44Z</updated>
+    <link href="https://arxiv.org/abs/2610.16199v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16199v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Freely swiveling casters are widely adopted in industrial AMRs/SDVs for their mechanical simplicity and load capacity. However, caster misalignment during low-speed or high-curvature maneuvers induces strong contact nonlinearities, widening the planning-execution gap between commanded $(v, ω)$ and realized motion. Existing caster-aware strategies are highly sensitive to state-estimation reliability, causing unstable execution in uncertain transition regimes. To address this, we present Multi-Stage Caster-aware Control (MSC), a planning-execution integrated hierarchical framework featuring two core mechanisms. First, an uncertainty-aware NMPC (CU-MPC) dynamically schedules caster-aware costs and input regularization using predictive uncertainty to suppress overly aggressive maneuvers. Second, a reinforcement learning-based execution layer estimates and predicts caster states under partial observability, transforming high-level velocity commands into physically executable wheel speeds adapted to current contact conditions. Validations in Isaac Sim and real robots demonstrate that MSC offers a clear comparative advantage over existing decoupled compensation approaches by significantly improving caster-state estimation accuracy, minimizing misalignment, and enhancing tracking robustness in caster-sensitive maneuvers.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T05:29:44Z</published>
+    <arxiv:comment>8 pages, 6 figures, IROS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Jinho Park</name>
+    </author>
+    <author>
+      <name>Jeongtae Lee</name>
+    </author>
+    <author>
+      <name>Jeonghyeok Lim</name>
+    </author>
+    <author>
+      <name>Keun Ha Choi</name>
+    </author>
+    <author>
+      <name>Kyung-Soo Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.15763v1</id>
+    <title>Competitive Task Allocation with Temporal Proposal Windows and Improved Artificial Potential Fields for Dual-Arm Industrial Manipulation</title>
+    <updated>2026-10-11T16:42:16Z</updated>
+    <link href="https://arxiv.org/abs/2610.15763v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.15763v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern industrial automation demands autonomous collaborative systems capable of coordinated manipulation in workspaces with heterogeneous object arrangements. Existing systems rely on predetermined trajectories and rigid allocation strategies, causing suboptimal workspace utilization and collision risks. This paper presents a distance-based competitive task allocation framework for dual-arm systems, integrating real-time vision perception with collision-free motion planning. A temporal window mechanism enables each arm to evaluate object detections over five consecutive vision frames before committing to optimal distance-based selection, featuring dynamic reallocation and spatial conflict resolution at 0.01m threshold accuracy. An improved Artificial Potential Field (iAPF) framework provides coordinated dual-arm movements through exponential goal attraction, inter-arm repulsion, home-seeking, and velocity damping forces. Simulation results validate superiority over market-based, round-robin, and fixed allocation strategies in distance efficiency, collision risk, and workspace coverage. Hardware experiments using two 6-DOF Kinova Gen3 Lite manipulators demonstrate approximately 47% average velocity improvement over fixed allocation in homogeneous scenarios with zero collisions, while mixed object scenarios confirm universal handling with approximately 11% time overhead offset by superior safety margins. The framework integrates YOLOv8 OBB detection at 30 FPS with 10 Hz control loops, demonstrating practical deployment capability for industrial assembly and sorting operations.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-11T16:42:16Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Surya Prakash S. K</name>
+    </author>
+    <author>
+      <name>Bhuvan Narula</name>
+    </author>
+    <author>
+      <name>Jagannath Prasad Sahoo</name>
+    </author>
+    <author>
+      <name>Jayakumar VK</name>
+    </author>
+    <author>
+      <name>Praful Hambarde</name>
+    </author>
+    <author>
+      <name>Amit Shukla</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.15001v1</id>
+    <title>Design and Evaluation of a Collaborative Teleoperation Interface for Multi-Operator Multi-Robot Systems in Challenging Environments</title>
+    <updated>2026-10-10T15:32:36Z</updated>
+    <link href="https://arxiv.org/abs/2610.15001v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.15001v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-robot systems that combine the complementary capabilities of specialised platforms are critical for complex missions in challenging, inaccessible environments. Current deployments assign an operator or operator team to each robot, with collaboration relying on operator-to-operator communication to manually coordinate heterogeneous platforms with incompatible interfaces. This operator-dependent approach increases cognitive load and limits scalability across robots from different manufacturers. This study designs and evaluates a shared-visualisation collaborative teleoperation interface to improve operator coordination, situational awareness, and the task performance in multi-operator, multi-robot systems.
+  A comparative user study with 16 participants compared three teleoperation conditions: co-located operators with a shared interface, remote operators with a shared interface, and co-located operators with individual interfaces. Participants controlled two simulated robots in a nuclear power plant digital twin to complete disaster response tasks. Performance metrics, physiological data, and behavioural measures were recorded to assess task performance, cognitive load, and operator awareness across conditions. The co-located shared-interface condition achieved the fastest mission completion (292.8 s), outperforming remote operation (351.6 s) and individual interfaces (385.1 s), with the fewest collisions (0.9 per trial) and highest situational awareness accuracy (91.1 %). Physical co-presence was associated with reduced cognitive load, with NASA-TLX scores increasing from 38.2 in co-located to 57.7 in remote operation, supported by consistent physiological indicators. These results demonstrate that co-presence and shared interfaces provide complementary benefits, supporting workload regulation and mutual awareness respectively in multi-operator, multi-robot teleoperation.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-10T15:32:36Z</published>
+    <arxiv:comment>9 pages, 8 figures, accepted for presentation at the 2026 IEEE Conference on Telepresence in Bristol, United Kingdom, November 9-13, 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Alperen Kenan</name>
+    </author>
+    <author>
+      <name>Juan José García Cárdenas</name>
+    </author>
+    <author>
+      <name>Adriana Tapus</name>
+    </author>
+    <author>
+      <name>Paul Bremner</name>
+    </author>
+    <author>
+      <name>Manuel Giuliani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.14889v1</id>
+    <title>LETS: Low-Overhead External-Torque Sensing for Force-Feedback Bilateral Teleoperation</title>
+    <updated>2026-10-10T13:10:15Z</updated>
+    <link href="https://arxiv.org/abs/2610.14889v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.14889v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Bilateral teleoperation with force feedback is becoming increasingly important, and the quality of external-torque estimation is critical to this process. However, manufacturer-provided disturbance-torque estimates on commercial robotic arms are often inaccurate, while the use of end-effector force/torque sensors adds cost and payload. We propose LETS, a physics-guided learning approach that assigns rigid-body dynamics to recursive Newton-Euler inverse dynamics and reserves learning for only the robot-specific residual. LETS uses only the robot's URDF model and joint feedback, deliberately excluding control commands and thereby decoupling external-torque estimation from control-command inputs. It trains on 12 minutes of free-motion data in under one minute, without requiring a dedicated end-effector six-axis force/torque sensor. In bilateral teleoperation, LETS achieves real-time external-torque estimation that enables stable force feedback. Its free-space error is 69% lower than the manufacturer-provided estimate, substantially reducing coupled oscillations between leader and follower; its contact error is 28% lower, yielding more accurate haptic feedback.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-10T13:10:15Z</published>
+    <arxiv:comment>8 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Zonghao Guo</name>
+    </author>
+    <author>
+      <name>Dongchen Guan</name>
+    </author>
+    <author>
+      <name>Yubo Wang</name>
+    </author>
+    <author>
+      <name>Peng Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.14609v1</id>
+    <title>EviScene: Beyond "Is It AI?" for Agentic Image Factuality Assessment</title>
+    <updated>2026-10-10T05:52:41Z</updated>
+    <link href="https://arxiv.org/abs/2610.14609v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.14609v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Determining whether an image is AI-generated does not establish whether the situation it depicts is factually supported. We formulate Image Factuality Assessment: given an image and a generic verification instruction, a system returns a supported or refuted verdict with an evidence-grounded explanation. Without a supplied textual claim, the system must progressively refine factual questions during investigation and align external evidence with the specific situation depicted. We introduce EviLens, an expert-reviewed benchmark of 10,174 supported and refuted images from controlled construction and web collection, covering twelve factual error types and evaluating both verdict accuracy and evidence sufficiency. We develop EviScene, a multimodal ReAct agent that interleaves visual inspection, external retrieval, and evidence analysis, using new findings to refine its questions and revisit relevant image details. We train a compact policy with supervised fine-tuning on reviewed teacher trajectories, followed by privileged on-policy self-distillation applied to verified decisions from the policy's own investigations. On the 1,527-image test set, the trained Qwen3.5-9B agent achieves 79.05% balanced accuracy and a Strict Evidence Sufficiency Rate (SESR) of 52.26%, improving over the same-backbone base agent by 6.71 and 9.37 percentage points, respectively. Its SESR is the highest among the evaluated agents.Code, models, and data will be released at https://github.com/wangzian828/EVISCENE and https://huggingface.co/ZiAnwang/EviScene.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-10T05:52:41Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>ZiAn Wang</name>
+    </author>
+    <author>
+      <name>Ruiqi Liu</name>
+    </author>
+    <author>
+      <name>Zhengbo Zhang</name>
+    </author>
+    <author>
+      <name>Yi Han</name>
+    </author>
+    <author>
+      <name>Jialiang Shen</name>
+    </author>
+    <author>
+      <name>Ruoxin Chen</name>
+    </author>
+    <author>
+      <name>Manni Cui</name>
+    </author>
+    <author>
+      <name>Ximo Zhu</name>
+    </author>
+    <author>
+      <name>Jin Jiang</name>
+    </author>
+    <author>
+      <name>Mingzhe Liu</name>
+    </author>
+    <author>
+      <name>Linhao Wang</name>
+    </author>
+    <author>
+      <name>Wenhao Wang</name>
+    </author>
+    <author>
+      <name>Shu Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.14598v1</id>
+    <title>Bidirectional Adaptive Transformers for Multimodal Anomaly Detection</title>
+    <updated>2026-10-10T05:35:15Z</updated>
+    <link href="https://arxiv.org/abs/2610.14598v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.14598v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The effective integration of features derived from RGB images and 3D point clouds presents a substantial challenge in the field of multimodal anomaly detection (MAD). Existing MAD methods typically rely on static fusion paradigms built upon frozen pre-trained encoders. While these frameworks facilitate spatial alignment, they lack the mechanism to establish latent semantic correspondence, thereby inducing cross-modal interference that degrades anomaly discriminability.
+  To mitigate these limitations, this study proposes a Bidirectional Adaptive Transformers (BAT) framework, which constructs comprehensive and semantically aligned multimodal representations by leveraging complementary attributes across modalities.
+  The BAT framework introduces a Bidirectional Feature Alignment (BFA) module, which employs a mutual predictive mechanism to bridge the gap between 2D textural patterns and 3D geometric structures. This bidirectional interaction explicitly enhances the textural granularity of point cloud descriptors while augmenting the spatial contextual awareness of RGB features.
+  To ensure that the latent representations possess sufficient informational density for alignment, BAT incorporates a parameter-efficient adaptation architecture. By utilizing lightweight image and point cloud adapters, the framework facilitates specialized fine-tuning of pre-trained models, mitigating the information loss inherent in frozen encoders.
+  Extensive experiments conducted on MVTec 3D-AD and Eyecandies confirm that BAT achieves state-of-the-art anomaly detection performance, significantly outperforming existing MAD methods.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-10T05:35:15Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yuxin Jiang</name>
+    </author>
+    <author>
+      <name>Yunkang Cao</name>
+    </author>
+    <author>
+      <name>Weiming Shen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.14478v1</id>
+    <title>Shared-Control Teleoperation of Omnidirectional Aerial Robots for Continuous Valve Rotation</title>
+    <updated>2026-10-10T02:22:13Z</updated>
+    <link href="https://arxiv.org/abs/2610.14478v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.14478v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Omnidirectional aerial robots offer full 6-DoF independent control over position and orientation, making them popular for aerial manipulation. Although there have been advancements in robotic autonomy, human operation remains essential in complex aerial environments. Previously, we proposed an aerial teleoperation system that brings the rotational flexibility of human hands into the unbounded aerial workspace, which was evaluated through a vertically mounted valve-turning task. However, due to the limited range of human forearm's motion, the robot could not continuously rotate the valve, hindering its application in industry. In this work, we propose an approach to initiate continuous rotation when the forearm angle exceeds a threshold. This switch of control authority exemplifies the concept shared control from human-robot interaction, marking a further step in aerial teleoperation.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-10T02:22:13Z</published>
+    <arxiv:comment>3 pages, 2 figures. Accepted to IROS 2025 Workshop on Advancements in Aerial Physical Interaction. Best Paper Award Candidate</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Jinjie Li</name>
+    </author>
+    <author>
+      <name>Yicheng Chen</name>
+    </author>
+    <author>
+      <name>Haokun Liu</name>
+    </author>
+    <author>
+      <name>Moju Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.13780v1</id>
+    <title>Detection of extremely rare dead cells in fluorescence microscopy images</title>
+    <updated>2026-10-09T16:01:04Z</updated>
+    <link href="https://arxiv.org/abs/2610.13780v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.13780v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dead cell detection in fluorescence microscopy is essential for phenotypic screening and drug efficacy assessment. However, automated identification remains challenging due to signal variability, optical artifacts, and colocalization ambiguities across multiple channels. Markers that define nuclear boundaries do not neatly coincide spatially or temporally with apoptotic markers. Furthermore, marker accumulation kinetics vary across individual cells and apoptosis stages, making universal thresholds unreliable. We present a systematic comparison of several computational approaches for detecting apoptotic cells in nucleus-stained specimens: (1) heuristic methods using intensity thresholds, distributions, correlations, and domain guidance; (2) classification using numerical features (Logistic Regression, Random Forest, XGBoost and LightGBM) and image features (ResNet-18 and EfficientNet-B0); and (3) anomaly detection, also using numerical features (Isolation Forest, one-class SVM and PCA reconstruction) and image features (convolutional autoencoders and Deep SVDD). Using a dataset of 258 images containing 65,527 cells/nuclei across multiple scenes with 243 manually annotated ground truth dead cells, we evaluate each method on metrics such as PR-AUC, Precision, Recall, F1-score, and macro-F1. Our results indicate that classification using image features (deep learning) and numerical features (traditional) achieved the best performance, with ResNet-18 and XGBoost significantly outperforming manually designed heuristics and anomaly detection methods. Our findings demonstrate that such biomedical problems remain highly challenging to solve even with the state-of-the-art computational and learning techniques. We aim to provide an effective decision-support tool to researchers while tackling such problems either fully-automatically or in a human-in-the-loop setting as an aide to domain scientists.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T16:01:04Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Prateek Verma</name>
+    </author>
+    <author>
+      <name>Benjamin Butter</name>
+    </author>
+    <author>
+      <name>Jian Zhang</name>
+    </author>
+    <author>
+      <name>Xintao Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.13309v1</id>
+    <title>NovaSplat: Model-Free 6D Object Pose Estimation via 3D Gaussian Splatting Onboarding and Refinement</title>
+    <updated>2026-10-09T09:54:00Z</updated>
+    <link href="https://arxiv.org/abs/2610.13309v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.13309v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>6D pose estimation of novel objects without CAD models remains an open challenge: model-free methods must build the object representation from scratch during onboarding and have long trailed their model-based counterparts. We present NovaSplat, a model-free pipeline that closes this gap. From a short smartphone video captured at onboarding, we train a 3D Gaussian Splatting (3DGS) model that serves both as a template source for detection and coarse pose estimation and as a differentiable backbone for pose refinement. Our refiner optimizes the object-to-camera pose with combined photometric and geometric losses under a continuous rotation parametrization free of gradient singularities. On a household-object benchmark, NovaSplat surpasses all model-based methods. On a challenging industrial benchmark with textureless and specular surfaces, it outperforms all model-free competitors while substantially narrowing the gap to model-based ones. We further introduce NovaSplat-Lite, an inference variant that is $3.1\times$ faster at negligible accuracy cost. Code will be made available at \href{https://github.com/POSE-Lab/novasplat}{https://github.com/POSE-Lab/novasplat}.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T09:54:00Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Georgios Floros</name>
+    </author>
+    <author>
+      <name>Evangelos Sartinas</name>
+    </author>
+    <author>
+      <name>Orestis Vangelis</name>
+    </author>
+    <author>
+      <name>Maria Pateraki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.13252v1</id>
+    <title>Vision Transformers Learn Word Meaning from Images Alone</title>
+    <updated>2026-10-09T09:00:08Z</updated>
+    <link href="https://arxiv.org/abs/2610.13252v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.13252v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can a vision model learn what words mean from pixels alone? We show that the two largest DINOv3 vision transformers organize words rendered in images by word meaning, despite being pretrained using self-supervision on images only, without paired captions, class labels, or other language supervision. We derive word representations from embedding differences between word images and matched controls, then test whether semantically related words are neighbors within each model's embedding space, while controlling for spelling similarity. We find that brand names in the same industry group together, as do nouns from the same semantic domain. Country-capital pairs exhibit consistent vector offsets, similarly to word embeddings trained on text. These word representations also align with the representations of the visual object categories they name. DINOv3-H and DINOv3-7B are, to our knowledge, the first self-supervised vision models to show substantial semantic structure for rendered words. Comparisons with text and speech encoders reveal shared structure among representations of the same words. Contrastive alignment with either encoder further strengthened DINOv3-H's word-level semantic structure, while leaving the other finetuned vision models largely unchanged. Image-only training can therefore teach vision models not just what words look like, but also how their meanings relate.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T09:00:08Z</published>
+    <arxiv:comment>Preprint. 31 pages. 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Anders Gjølbye</name>
+    </author>
+    <author>
+      <name>Sebastian Ray Mason</name>
+    </author>
+    <author>
+      <name>Stella Frank</name>
+    </author>
+    <author>
+      <name>Lars Kai Hansen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.13242v1</id>
+    <title>Deep Learning Approach for RealTime Contraction Detection in Laboring Dairy Cattle</title>
+    <updated>2026-10-09T08:55:06Z</updated>
+    <link href="https://arxiv.org/abs/2610.13242v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.13242v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Currently, the animal production sector is undergoing rapid development of techniques that allow automatic monitoring of animal behaviour and health. This paper presents a computer vision-based approach for the automatic recognition of labor contractions in cows. During the course of the study, videos depicting 100 cow births were collected. From the obtained videos, 8500 cow contraction actions and about 25 000 non-contraction sequences were extracted which constituted the dataset. Leveraging image processing techniques and deep learning algorithms like Convolutional Neural Networks (CNNs) and Vision Transformers (ViTs), our methodology extracts relevant features from video frames to detect and classify contractions. Our study demonstrates a high accuracy rate of over 95% in detecting labor contractions. This automated system has the potential to enhance productivity and animal welfare in the dairy industry by providing real-time monitoring and facilitating timely intervention during difficult calvings. The video demonstration of the system can be found at the following URL: https://www.youtube.com/watch?v=8fTSG5D7dZ0</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T08:55:06Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Sebastian Puchala</name>
+    </author>
+    <author>
+      <name>Dominik Gronkiewicz</name>
+    </author>
+    <author>
+      <name>Marcin Gołębiewski</name>
+    </author>
+    <author>
+      <name>Grzegorz Grodkowski</name>
+    </author>
+    <author>
+      <name>Grzegorz Gwardys</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.12868v1</id>
+    <title>Selective Spatio-Temporal Fruit Inspector (S$^2$FI): A Mamba-based Framework for Rotational Fruit Quality Assessment</title>
+    <updated>2026-10-09T01:53:33Z</updated>
+    <link href="https://arxiv.org/abs/2610.12868v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.12868v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The global fruit and vegetable industry confronts severe post-harvest sorting challenges for small and medium-scale growers. Large intelligent sorting systems are too costly, while manual sorting suffers from low efficiency, inconsistent standards, and high labor demand. To bridge this gap between expensive equipment and inefficient manual work, this study develops a low-cost, high-efficiency, lightweight fruit sorting system driven by deep learning, suitable for small and medium growers. We propose the Selective Spatio-Temporal Fruit Inspector (S$^2$FI) architecture, which combines a 3D convolutional encoder with a Mamba-based backbone.It efficiently extracts spatiotemporal features, adaptively weighs informative frames during fruit rotation, and models long-range dependencies with linear complexity, reducing motion blur and occlusion. The hardware uses a dual-conveyor and curved rail design, supporting household power, fast deployment, and lightweight embedded deployment to improve affordability. We also built a conveyor-based fruit quality video dataset with 6,460 samples. Experiments on the held-out test set show that our method achieves the best trade-off among accuracy, efficiency, and practicality, outperforming the compared baselines on the test set, achieving an excellent balance of accuracy, speed, and practicality for real-world sorting.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T01:53:33Z</published>
+    <arxiv:comment>ICONIP 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hao Tian</name>
+    </author>
+    <author>
+      <name>Jie Hu</name>
+    </author>
+    <author>
+      <name>Guoqi Shan</name>
+    </author>
+    <author>
+      <name>Fan Wang</name>
+    </author>
+    <author>
+      <name>Wenzhuo Zhang</name>
+    </author>
+    <author>
+      <name>Youshan Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.14093v1</id>
+    <title>Human Pose Estimation by Probabilistic Mixtures of Gaussian and Uniform Distributions</title>
+    <updated>2026-10-08T18:12:32Z</updated>
+    <link href="https://arxiv.org/abs/2610.14093v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.14093v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite advancements in sub-pixel decoding, modern Human Pose Estimation (HPE) architectures remain constrained by deterministic coordinate extraction from discrete heatmaps, which systematically fails under dense occlusions and Out-of-Distribution (OoD) ambiguities. To address these limitations, we propose a post-hoc continuous probabilistic framework that intercepts raw heatmaps and models them as a Gaussian Mixture Model (GMM) augmented with a spatially agnostic uniform distribution, requiring no architectural modifications or retraining. This continuous representation allows us to comprehensively explore the distinct contributions of density modeling to HPE. We show that the spatial expectation of our fitted GMM achieves precision parity with leading sub-pixel decoders without heuristic post-processing. Leveraging this continuous space, our test-time augmentation aggregates probability distributions rather than discrete activations, mitigating multi-scale heatmap poisoning. Furthermore, because our multimodal GMM parameterization isolates competing spatial hypotheses, it naturally interfaces with geometric regularizers such as Markov Random Fields. However, our analysis exposes the inherent vulnerabilities of 2D kinematic priors under perspective foreshortening and visual degradation. Crucially, this density formulation yields significant improvements in uncertainty quantification: our calibrated geometric covariance volume outperforms standard peak-intensity heuristics in OoD anomaly detection under severe occlusion. For in-distribution calibration, dynamically fusing our geometric metric via Adaptive Softmax reduces or matches baseline Area Under the Sparsification Error (AUSE) across benchmarks and degradation levels. Finally, we establish that this continuous parameterization is extensible to multi-view 3D architectures, bypassing the $\mathcal{O}(N^3)$ voxel memory bottleneck.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T18:12:32Z</published>
+    <arxiv:comment>38 pages, 11 figures, 20 tables. Includes supplementary material. Code available at https://github.com/santiago-git19/probabilistic-pose-gmm</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Santiago Reina Alguacil</name>
+    </author>
+    <author>
+      <name>Ezequiel López Rubio</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.12310v1</id>
+    <title>Is In-Domain Training Enough for Fine-Grained Industrial Anomaly Understanding?</title>
+    <updated>2026-10-08T16:59:29Z</updated>
+    <link href="https://arxiv.org/abs/2610.12310v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.12310v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A single multimodal large language model (MLLM) struggles to excel simultaneously at detection, localization, description, and reasoning in multimodal industrial anomaly understanding (MM-IAU). We show that in-domain training does not close this gap. On MMAD, a widely adopted MM-IAU benchmark, trained specialists reach at most 75.5% accuracy in defect localization, against 92.3% for human experts, and even detect anomalies less accurately than their untrained base model. Meanwhile, different MLLMs offer complementary strengths but share this weakness in fine-grained perception, so combining them alone cannot remove it. We therefore propose SiGMA, a spatially grounded multi-agent framework that divides labor between heterogeneous MLLM agents and a dedicated visual defect expert. A multimodal searcher supplies industrial knowledge and normal references, the defect expert turns query-reference comparison into calibrated anomaly evidence, and a label-free reliability controller weighs each source by task-wise competence and query-level evidence quality. SiGMA reaches 85.2% average accuracy on MMAD, 4.0% above the strongest trained specialist and Gemini-2.5-Pro and within 1.5% of human experts. Even with three agents of at most 9B parameters, it reaches 84.4%, and new MLLMs join without retraining.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T16:59:29Z</published>
+    <arxiv:comment>21 pages, 5 figures, 8 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xingwu Zhang</name>
+    </author>
+    <author>
+      <name>Duanyang Du</name>
+    </author>
+    <author>
+      <name>Huiling Zhu</name>
+    </author>
+    <author>
+      <name>Jiayue Dai</name>
+    </author>
+    <author>
+      <name>Yixiao Liu</name>
+    </author>
+    <author>
+      <name>Guozhi Liu</name>
+    </author>
+    <author>
+      <name>Zhihan Zhang</name>
+    </author>
+    <author>
+      <name>Zijun Long</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.11954v1</id>
+    <title>Look Where You Can: Active View Selection for CAD Reconstruction under Occlusion</title>
+    <updated>2026-10-08T13:40:38Z</updated>
+    <link href="https://arxiv.org/abs/2610.11954v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.11954v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>CAD reconstruction methods assume a luxury reality rarely grants: unrestricted visual access to the object, photographed from any desired angle. Real objects, however, are scene-embedded, bolted against walls, wedged into corners, resting on floors, where the scene renders much of the view sphere unreachable and the remaining views unequally informative. We introduce \textbf{SightCAD}, a framework for parametric CAD reconstruction that treats view feasibility as a first-class constraint. In this work we consider objects from standard CAD benchmarks embedded in realistic indoor scenes with physically derived visibility constraints over a discrete view sphere. A learned view selector must choose $K$ feasible views for a vision--language model (VLM) that generates executable CadQuery code, scored by geometric fidelity of the executed solid. Because reward arrives only after discrete view selection, autoregressive generation, and CAD-kernel execution, we propose a joint training paradigm in which the view selector and the CAD-generation VLM are trained together against this reward. The learned selection policy departs sharply from random, uniform, and coverage-greedy alternatives, outperforming surface-area maximization (SA-max) by up to $6.4$ Intersection-over-Union (IoU) points across budgets $K\in\{1,\dots,5\}$. The full system surpasses strong external baselines on scene-embedded, occluded multi-view renders of DeepCAD and Fusion360 objects ($+21$ and $+17$ effective-mIoU points over the best baseline, respectively), as well as on test-time domain-canonicalized real images from the industrial T-LESS benchmark and on both synthetic and real images from the MP6D industrial metal-parts benchmark, while producing the highest rate of executable programs of any method compared (invalid-code rate ${\leq}1.5\%$).</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T13:40:38Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Kartik Bali</name>
+    </author>
+    <author>
+      <name>Mahish Guru</name>
+    </author>
+    <author>
+      <name>Yiderigun Borjigin</name>
+    </author>
+    <author>
+      <name>Alexandra Starostina</name>
+    </author>
+    <author>
+      <name>Christian J. Cyron</name>
+    </author>
+    <author>
+      <name>Roland Aydin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.11934v1</id>
+    <title>Digital Twin for Pre-Deployment Validation of AI-Driven Safety-Critical Industrial Edge Control Loops</title>
+    <updated>2026-10-08T13:28:53Z</updated>
+    <link href="https://arxiv.org/abs/2610.11934v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.11934v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Industrial environments are increasingly characterized by the tight interaction among physical processes, communication infrastructures, and intelligent applications. In this context, Digital Twins (DTs) have emerged as a key technology for system analysis and optimization. However, existing DT solutions typically focus either on industrial processes or communication networks, while lacking an integrated and application-aware perspective. To fill this gap, this paper proposes a modular DT framework for industrial environments that jointly models physical processes, wireless communications, and application logic within a unified architecture. The feasibility of the proposed framework is experimentally validated through a real-world Proof-of-Concept (PoC) implemented in the BI-REX pilot line, involving a 5G-connected Autonomous Mobile Robot (AMR) transporting hazardous liquids and remotely controlled by an AI-driven application. The proposed DT is used to reproduce the behaviour of the real deployment and to investigate the impact of different placements of the AI application, including on-premise, edge, and remote cloud execution scenarios. Experimental results demonstrate a close agreement between DT predictions and PoC measurements in terms of both network-level metrics, such as Reference Signal Received Power (RSRP) and latency, and end- to-end application metrics, including application-level Round- Trip-Time (RTT). Moreover, the analysis shows how inaccuracies of network modeling can critically affect the feasibility of latency-sensitive industrial control loops, highlighting the potential of integrated DTs as tools for the pre-deployment design and validation of next-generation industrial systems.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T13:28:53Z</published>
+    <arxiv:comment>submitted to journal publication</arxiv:comment>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Sara Cavallero</name>
+    </author>
+    <author>
+      <name>Federico Tonini</name>
+    </author>
+    <author>
+      <name>Tony Chahoud</name>
+    </author>
+    <author>
+      <name>Giampaolo Cuozzo</name>
+    </author>
+    <author>
+      <name>Davide Borsatti</name>
+    </author>
+    <author>
+      <name>Walter Cerroni</name>
+    </author>
+    <author>
+      <name>Maurizio Fodrini</name>
+    </author>
+    <author>
+      <name>Riccardo Marini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.11735v1</id>
+    <title>Onboard Marine Anomaly Detection on $Φ$sat-2: From Simulation-Based Development to In-Orbit Demonstration</title>
+    <updated>2026-10-08T11:31:06Z</updated>
+    <link href="https://arxiv.org/abs/2610.11735v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.11735v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Onboard Artificial Intelligence can improve responsiveness and bandwidth efficiency of Earth Observation systems by processing data directly on the satellite. This paper presents the experience gained from the development, onboard integration, and post-launch adaptation of a lightweight marine anomaly detection pipeline deployed on the European Space Agency's $Φ$sat-2 mission. The application combines sea segmentation, self-supervised feature encoding of marine regions, generic anomaly detection based on deviations from a normal sea state, and optional characterization of selected anomaly types. Before launch, the pipeline was trained and validated on simulated $Φ$sat-2 imagery to assess algorithmic performance and compatibility with resource-constrained onboard hardware. After integration and functional validation in the mission environment, early experiments on real $Φ$sat-2 acquisitions revealed a significant mismatch between simulated and in-orbit data. The pipeline was therefore retrained on real Level-1 imagery using an improved annotation strategy to better handle ambiguous marine regions, substantially enhancing performance. Beyond demonstrating the onboard feasibility of the application, the $Φ$sat-2 experience highlights the importance of robust annotation strategies and sensor-aware design, and shows that simulation-based development is valuable for pre-flight risk reduction, while reliable scientific validation requires representative in-orbit data and should be clearly distinguished from functional validation.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T11:31:06Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Clotilde Szywala</name>
+    </author>
+    <author>
+      <name>Thomas Goudemant</name>
+    </author>
+    <author>
+      <name>Marjorie Bellizzi</name>
+    </author>
+    <author>
+      <name>Benjamin Francesconi</name>
+    </author>
+    <author>
+      <name>Adrien Girard</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.11149v1</id>
+    <title>A Unified Score Matching Paradigm for Video Anomaly Detection and Anticipation</title>
+    <updated>2026-10-08T03:12:12Z</updated>
+    <link href="https://arxiv.org/abs/2610.11149v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.11149v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Video anomaly detection (VAD) is a fundamental and safety-critical task in computer vision. Recent generative approaches detect anomalies from a distributional perspective, but remain limited by local anomaly modes. Meanwhile, video anomaly anticipation (VAA), as a proactive extension beyond post-hoc detection, introduces additional challenges. In particular, the contrastive inference paradigm in VAD, which relies on ground-truth frames, is not applicable to VAA, hindering its development. To address these challenges, we propose a unified score-driven framework, termed Uni-DSM, based on denoising score matching (DSM), which models anomaly patterns through likelihood estimation and score functions over the learned data distribution. Within this unified framework, we adopt a shared noise-conditioned score transformer backbone with scene-dependent embeddings and motion-aware weighting for distribution-level modeling. Instead of introducing separate architectures, Uni-DSM unifies VAD and VAA through different inference and supervision paradigms built upon the same score-based formulation. For VAD, we instantiate an autoregressive denoising score matching (ADSM) mechanism, which progressively accumulates anomalous evidence via autoregressive denoising, enabling enhanced perception of local modes beyond visual cues. For VAA, we extend the same architecture by incorporating a lightweight auxiliary decoder and a novel self-distilled denoising score matching (SDSM) mechanism. By constructing supervision from output discrepancies instead of relying on unavailable future ground truth, our method achieves efficient training suitable or early anomaly anticipation. Extensive experiments on multiple benchmark datasets demonstrate state-of-the-art performance in both VAD and VAA while maintaining high efficiency, establishing a unified and scalable pipeline from anomaly detection to anticipation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T03:12:12Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Congqi Cao</name>
+    </author>
+    <author>
+      <name>Zhenhe Liang</name>
+    </author>
+    <author>
+      <name>Hanwen Zhang</name>
+    </author>
+    <author>
+      <name>Yifan Zhao</name>
+    </author>
+    <author>
+      <name>Qinyi Lv</name>
+    </author>
+    <author>
+      <name>Lingtong Min</name>
+    </author>
+    <author>
+      <name>Yanning Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.10473v1</id>
+    <title>Label-free cell counting and viability prediction with brightfield imaging and deep learning</title>
+    <updated>2026-10-07T17:34:54Z</updated>
+    <link href="https://arxiv.org/abs/2610.10473v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.10473v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cell viability assessment is a core requirement in cell culture systems, with critical applications in biopharmaceutical manufacturing and drug development. Conventionally, it is measured by adding membrane-impermeable dyes to a sample (a process called staining), which allows compromised cell membranes to be distinguished from intact ones. However, staining has several limitations: (a) chemical agents can perturb normal cellular processes of the cells being measured, (b) it is often ambiguous to assign viability to individual cells whose membrane integrity is only partially compromised. (c) photobleaching can undermine measurement accuracy over time when using fluorescent stains, and (d) staining cannot be performed in situ or in real time. Here, we show that (1) stained cells captured under brightfield imaging contain sufficient information to distinguish live and dead cells, and (2) cells captured under unstained brightfield imaging exhibit similar image features to their stained counterparts, enabling models trained on stained cells to generalize to unstained ones. We then report the development and validation of ViabiLens, an AI-assisted software for label-free cell viability analysis. The ViabiLens combines a cell detection model for localizing individual cells with a convolutional neural network (CNN) classifier for live/dead prediction, paired with an interactive UMAP-based viewer for visualizing and exploring individual cells across the sample. Evaluated on Chinese Hamster Ovary (CHO) cells spanning a wide range of viability conditions, ViabiLens achieves a mean absolute error of 2.68\% on unstained samples against fluorescence-based reference measurements. We also release a benchmark dataset for label-free cell viability analysis to facilitate future research, available at https://amirrezavazifeh.github.io/ViabiLens-Project-Page/.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.CB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-07T17:34:54Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Amir Reza Vazifeh</name>
+    </author>
+    <author>
+      <name>Christian Zeigler</name>
+    </author>
+    <author>
+      <name>Sornanathan Meyyappan</name>
+    </author>
+    <author>
+      <name>Richard Jeske</name>
+    </author>
+    <author>
+      <name>Jason W. Fleischer</name>
+    </author>
+  </entry>
+</feed>

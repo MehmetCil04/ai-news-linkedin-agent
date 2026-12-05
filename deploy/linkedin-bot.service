@@ -1,0 +1,12 @@
+[Unit]
+Description=LinkedIn agent Telegram botu (onay dugmeleri ve metin duzeltme)
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT@
+ExecStart=@PROJECT@/.venv/bin/agent bot
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

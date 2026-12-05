@@ -1,0 +1,12 @@
+[Unit]
+Description=LinkedIn agent: Pazartesi 10:00 ve her oturum acilisinda (7 gun kontrolu agent'ta)
+
+[Timer]
+OnCalendar=Mon *-*-* 10:00:00
+# Bilgisayar o saatte kapaliysa ilk acilista calistir
+Persistent=true
+# Oturum acildiktan 5 dk sonra da dene (ag baglantisi gelsin); zamani gelmediyse agent sessizce cikar
+OnStartupSec=5min
+
+[Install]
+WantedBy=timers.target

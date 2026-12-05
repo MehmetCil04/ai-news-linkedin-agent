@@ -1,0 +1,10 @@
+[Unit]
+Description=LinkedIn agent gunluk is: her gun 09:00 (kacirilirsa ilk acilista)
+
+[Timer]
+OnCalendar=*-*-* 09:00:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

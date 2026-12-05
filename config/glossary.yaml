@@ -1,0 +1,48 @@
+# Terim sözlüğü: yazım prompt'una eklenir. Model İngilizce terimi bu Türkçe karşılıkla verir;
+# yerleşik terimlerde ilk geçtiği yerde parantez içinde İngilizcesi yazılabilir: "uç cihazlar (edge)".
+terimler:
+  hardware-agnostic: donanımdan bağımsız
+  hardware-neutral: donanımdan bağımsız
+  vendor-neutral: üreticiden bağımsız
+  humanoid: insansı robot
+  edge deployment: uç cihazlara dağıtım (edge)
+  edge device: uç cihaz
+  deploy / deployment (robot): sahaya kurmak / sahaya kurulum
+  deploy / deployment (model): devreye almak / dağıtım
+  tactile sensing: dokunsal algılama
+  dexterity: el becerisi
+  synthetic data: sentetik veri
+  fine-tuning: ince ayar (fine-tuning)
+  benchmark: karşılaştırma testi (benchmark)
+  world model: dünya modeli
+  foundation model: temel model
+  sim-to-real gap: simülasyon-gerçeklik farkı (sim-to-real)
+  open source: açık kaynak
+  toolchain: araç zinciri
+  pipeline: iş akışı / boru hattı
+  inference: çıkarım
+  throughput: işlem hacmi
+  defect detection: hata tespiti
+  pick-and-place: al-yerleştir
+  fulfillment center: sipariş karşılama merkezi
+  convenience store: market
+
+# Kodla yakalanan kalıplar: yanlış yazımlar ve çeviri kokan ifadeler. Bulunursa taslak düzeltmeye döner.
+# Yeni bir hata gördükçe buraya ekle.
+yasakli_kaliplar:
+  donanım tarafsı: donanımdan bağımsız
+  donanım tarafsız: donanımdan bağımsız
+  donanım nötr: donanımdan bağımsız
+  humanoid dağıtım: insansı robotları sahaya kurmak
+  humanoidler: insansı robotlar
+  uç dağıtım: uç cihazlara dağıtım
+  kenar cihaz: uç cihaz
+  kenar bilişim: uç bilişim (edge)
+  ince ayarlama: ince ayar
+  yer almaktadır: (daha sade bir fiil kullan)
+  mevcut bulunmaktadır: var
+  söz konusu olmaktadır: (daha sade bir fiil kullan)
+  oldukça önemli bir: (somut söyle)
+  günümüzde: (gereksiz giriş)
+  hızla gelişen: (klişe)
+  heyecan verici: (abartılı)

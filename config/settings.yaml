@@ -1,0 +1,199 @@
+# Agent ayarları. Gizli bilgiler burada değil, .env'de.
+
+company:
+  name: "Örnek Şirket"  # kendi şirketinizin ya da sayfanızın adı
+  # Puanlamadaki "şirket alanıyla ilgi" kriteri ve yazımdaki sektör yorumu buna göre yapılır.
+  domain: "yapay zeka uygulamaları ve robotik"
+
+schedule:
+  timezone: Europe/Istanbul   # son_tarih ve "bugün" bu saat dilimine göre
+  reminder_weekday: 1         # 0=Pzt, 1=Salı: onaylı taslak yoksa Telegram hatırlatması (daily komutu)
+  # Haftalık çalışma ISO haftasında bir kez yapılır (aynı hafta tekrar tetiklenirse çıkar).
+  publish_weekdays: [1, 3]    # Make'in yayın günleri (0=Pzt): son_tarih bunlara göre hesaplanır
+  first_run_window_days: 7   # DB boşken kaç günlük tarama yapılır
+  window_buffer_days: 1      # son toplamadan geriye güvenlik payı
+  max_window_days: 14
+
+sources:
+  hf_papers:
+    enabled: true
+    reliability: 8           # 0-10, puanlamadaki "kaynak güvenilirliği"
+  hackernews:
+    enabled: true
+    reliability: 6
+    min_points: 100
+  arxiv:
+    enabled: true
+    reliability: 7
+    categories: [cs.RO, cs.CV, cs.LG]
+    # Özette geçmesi gereken ifadeler (en az biri). Kendi alanınıza göre değiştirin;
+    # bu listeyle haftalık makale sayısı ölçülmedi.
+    keywords:
+      - robot learning
+      - embodied
+      - vision-language
+      - foundation model
+      - real-world deployment
+      - edge
+      - open-source
+  rss:
+    enabled: true
+    reliability: 6
+    # 2026-10-14'te kontrol edildi. Anthropic ve Meta'nın RSS'i yok (HN'den gelir).
+    # Verge/TechCrunch beslemeleri yalnızca son 1-2 günü gösterir: günlük "collect" zamanlayıcısı önerilir.
+    feeds:
+      - {name: deepmind, url: "https://deepmind.google/blog/rss.xml", reliability: 8}
+      - {name: google-ai, url: "https://blog.google/technology/ai/rss/", reliability: 8}
+      - {name: openai, url: "https://openai.com/news/rss.xml", reliability: 8}
+      - {name: nvidia-blog, url: "https://blogs.nvidia.com/feed/", reliability: 7, ai_keyword_gerekli: true}
+      - {name: nvidia-dev, url: "https://developer.nvidia.com/blog/feed", reliability: 7, ai_keyword_gerekli: true}
+      - {name: huggingface, url: "https://huggingface.co/blog/feed.xml", reliability: 7}
+      - {name: mit-tr-ai, url: "https://www.technologyreview.com/topic/artificial-intelligence/feed", reliability: 8}
+      - {name: verge-ai, url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", reliability: 6}
+      - {name: techcrunch-ai, url: "https://techcrunch.com/category/artificial-intelligence/feed/", reliability: 6}
+      - {name: ieee-ai, url: "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss", reliability: 8}
+      - {name: ieee-robotics, url: "https://spectrum.ieee.org/feeds/topic/robotics.rss", reliability: 8, ai_keyword_gerekli: true}
+      - {name: robot-report, url: "https://www.therobotreport.com/feed/", reliability: 7, ai_keyword_gerekli: true}
+      - {name: imveurope, url: "https://www.imveurope.com/rss.xml", reliability: 7}
+
+filter:
+  # Genel kaynaklarda (HN) en az biri geçmeli. Kelime sınırıyla, küçük harfle eşleşir.
+  ai_keywords:
+    - ai
+    - artificial intelligence
+    - machine learning
+    - deep learning
+    - neural
+    - llm
+    - llms
+    - language model
+    - transformer
+    - diffusion
+    - computer vision
+    - gpt
+    - claude
+    - gemini
+    - openai
+    - anthropic
+    - deepmind
+    - nvidia
+    - robotics
+    - robot
+    - ai agent
+    - ai agents
+    - chatbot
+    - fine-tuning
+    - inference
+  # Şirket alanı: geçenler ön elemede öne çıkar.
+  domain_keywords:
+    - computer vision
+    - vision
+    - robot
+    - robotics
+    - humanoid
+    - embodied
+    - multimodal
+    - agent
+    - agents
+    - edge
+    - embedded
+    - open source
+    - open-source
+    - benchmark
+  title_similarity: 88        # 0-100; bu değerin üstündeki başlıklar tekrar sayılır
+  dedupe_days: 60             # bu kadar gün içinde işlenmiş benzer başlıklar elenir
+  max_candidates: 60
+  max_per_source:
+    hf_papers: 20
+    hackernews: 15
+    arxiv: 10
+    rss: 20
+
+scoring:
+  batch_size: 10
+  # Her aday bu kadar kez (karışık sırayla) puanlanır, ortalaması alınır. Ücretsiz modellerin
+  # puanı turdan tura ~1 puan oynuyor (2026-10-16 ölçümü). Tur başına ~6 çağrı.
+  passes: 2
+  top_n: 5
+  max_per_source_selected: 3  # seçilen haberlerde kaynak başına üst sınır
+  weights:
+    novelty: 0.25
+    impact: 0.25
+    relevance: 0.25
+    clarity: 0.15
+    reliability: 0.10
+
+enrich:
+  timeout: 30
+  max_chars: 12000            # modele gönderilecek en uzun kaynak metin
+  min_chars:
+    paper: 800                # makalelerde özet tek başına yeterli sayılır
+    default: 1500
+
+writing:
+  min_words: 150
+  max_words: 250
+  min_hashtags: 3
+  max_hashtags: 4
+  banned_words: [devrim, devrimsel, inanılmaz, çığır açan, akıl almaz, mucize, şok]
+  # Post biçimi (kodla kontrol edilir)
+  max_title_chars: 90           # Türkçe başlık (tablonun E sütunu)
+  max_first_line_chars: 140     # kanca satırı
+  list_items: [3, 6]            # "•" ile başlayan madde sayısı (en az, en fazla)
+  max_paragraph_sentences: 3
+  max_hedges_in_comment: 1      # "Bizce" ile başlayan yorum paragrafında en fazla bu kadar "-abilir/-ebilir"
+  # Kaynak linki: "metin" → postun sonunda; "yorum" → post linksiz, Make linki ilk yorum olarak ekler
+  # ("yorum" yalnızca Make senaryosuna yorum modülü eklendikten sonra seçilmeli).
+  link_placement: metin
+  # Hashtag'ler bu havuzdan seçilir. Ayrıca postta adı geçen şirket/ürün etiketleri serbest (#NVIDIA gibi).
+  hashtags: [PhysicalAI, Robotics, Robotik, AI, ArtificialIntelligence, GenerativeAI, MachineLearning,
+             DeepLearning, ComputerVision, MachineVision, EdgeAI, IndustrialAutomation, Automation,
+             QualityControl, QualityInspection, Manufacturing, SmartManufacturing, Industry40,
+             DigitalTwin, SimToReal, Cobots, HumanoidRobots, AIResearch, OpenSource, LLM,
+             VisionLanguageModels, AutonomousSystems, Inspection, IIoT, Sensors]
+  # Terim sözlüğü ve yasaklı çeviri kalıpları: config/glossary.yaml
+
+llm:
+  base_url: https://openrouter.ai/api/v1
+  timeout: 120                # bu kadar süre hiç veri gelmezse kes
+  max_call_seconds: 600       # tek çağrının toplam süresi; aşılırsa sıradaki modele geçilir
+  max_call_seconds_by_role:
+    score: 240                # puanlama normalde 1-2 dk; Lightning 16.10'da 10 dk'lık takılmalar yaptı
+  retries: 3
+  # Kota OpenRouter'dan okunur; okunamazsa bu yerel sınır kullanılır (yalnızca :free modeller).
+  daily_request_limit: 45     # kredi yüklendiyse ~950 yap
+  # "claude/..." modelleri OpenRouter'a değil, bu bilgisayardaki Claude Code'a gider (`claude -p`).
+  # Kullanıcının kendi Pro/Max girişini ve limitini kullanır; API anahtarı gerekmez.
+  # Kurulum: Claude Code'u kur, terminalde bir kez `claude` yazıp giriş yap. PATH'te değilse tam yolu yaz.
+  # Limit dolar ya da giriş yoksa sıradaki (OpenRouter) modele geçilir.
+  claude_command: claude
+  # Rol başına sıralı model listesi. İlk yanıt veren kullanılır.
+  # Bunlar başlangıç tahmini; PLAN.md 9.2'deki testle kesinleşecek.
+  # Güncel ücretsiz modeller: uv run agent models list
+  # Kullanılamayanlar: thinkingmachines/inkling*:free (403), nemotron-3-nano-omni (boş yanıt),
+  # dots-3-note-preview (Çince karakter karışıyor).
+  roles:
+    # 16.10: Super 7/7 başarılı (~1,5 dk); Lightning 14 denemede 7 kez 10 dk takıldı, Gemma hep 429.
+    # Bir çalışmadaki grupların aynı modelle puanlanması da önemli: modeller aynı habere 2 vs 8 verebiliyor.
+    # Puanlama basit sınıflandırma: Haiku yeterli, hızlı ve abonelik limitinden az düşer.
+    # Yazım ve doğrulama Sonnet'te kalır (Türkçe kalitesi ve iddia kontrolü).
+    score:
+      - claude/haiku
+      - nvidia/nemotron-3-super-120b-a12b:free
+      - nvidia/nemotron-3.5-lightning:free
+      - google/gemma-4-26b-a4b-it:free
+    # Yazım sırası 2026-10-14 karşılaştırmasına göre (out/karsilastirma-20261014-1529.md):
+    # Ultra en iyi Türkçe; Gemma o gün hep 429 verdi, denenemedi; Laguna hızlı ama kısa yazıyor.
+    write:
+      - claude/sonnet
+      - nvidia/nemotron-3-ultra-550b-a55b:free
+      - google/gemma-4-31b-it:free
+      - poolside/laguna-s-2.1:free
+      - nvidia/nemotron-3-super-120b-a12b:free
+    # Doğrulama, yazımı yapan modelden farklı bir modelle yapılır (kodda zorlanır): Sonnet yazar,
+    # Haiku denetler. 16.10: farklı aile kuralıyla iş Cohere'e kalıyordu (9 çağrı 10,7 dk, bozuk JSON).
+    verify:
+      - claude/haiku
+      - google/gemma-4-31b-it:free
+      - cohere/north-mini-code:free
+      - poolside/laguna-s-2.1:free

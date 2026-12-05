@@ -1,0 +1,26 @@
+# Türkçe yazım denetiminin tanımadığı ama doğru kelimeler (bir satıra bir kelime).
+# Sonu * ile biten satır önek olarak eşleşir (sensör* → sensörden, sensörler...).
+sensör*
+simülatör*
+senkronize*
+kalibrasyon*
+adaptasyon*
+plenoptik*
+demo*
+mod
+modu
+modla
+modlar*
+token*
+jeton*
+önceden
+triangülasyon*
+hashtag*
+prompt*
+benchmark*
+robotik*
+otonom*
+zekâ*
+kâr*
+hâl*
+stereo

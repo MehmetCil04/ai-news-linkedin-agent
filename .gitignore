@@ -1,0 +1,15 @@
+.env
+*.json.key
+sa.json
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+logs/
+out/
+
+# Kök dizine bırakılan anahtar dosyaları (servis hesabı vb.) asla commit edilmesin
+/*.json
+.ruff_cache/
+*.egg-info/

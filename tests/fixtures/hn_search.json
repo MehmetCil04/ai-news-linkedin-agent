@@ -1,0 +1,745 @@
+{
+ "exhaustive": {
+  "nbHits": true,
+  "typo": true
+ },
+ "exhaustiveNbHits": true,
+ "exhaustiveTypo": true,
+ "hits": [
+  {
+   "_tags": [
+    "story",
+    "author_tharen",
+    "story_50083130",
+    "front_page"
+   ],
+   "author": "tharen",
+   "created_at": "2026-10-14T06:18:01Z",
+   "created_at_i": 1791958681,
+   "num_comments": 110,
+   "objectID": "50083130",
+   "points": 239,
+   "story_id": 50083130,
+   "title": "AOSP Source Releases Are So Late Developers Disassemble Libraries to Report Bugs",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://github.com/android/ndk/issues/2260"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_rglover",
+    "story_50082470",
+    "front_page"
+   ],
+   "author": "rglover",
+   "created_at": "2026-10-14T04:42:33Z",
+   "created_at_i": 1791952953,
+   "num_comments": 72,
+   "objectID": "50082470",
+   "points": 185,
+   "story_id": 50082470,
+   "title": "Felix Rieseberg Homepage",
+   "updated_at": "2026-10-14T09:28:57Z",
+   "url": "https://felixrieseberg.com/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_niztk",
+    "story_50080275",
+    "show_hn"
+   ],
+   "author": "niztk",
+   "created_at": "2026-10-13T23:13:23Z",
+   "created_at_i": 1791933203,
+   "num_comments": 68,
+   "objectID": "50080275",
+   "points": 105,
+   "story_id": 50080275,
+   "story_text": "Hi HN, I&#x27;m Niz. Pulse Local is a budgeting app for Mac (Apple Silicon, beta) that answers questions about your spending with models that run on your machine. Local mode needs no account. The ledger and your questions stay on the machine, and the app sends no analytics or crash logs.<p>I felt there are not enough consumer apps that run locally with no calls to the outside world that help us manage sensitive corners of our lives. This app in its local variant only downloads a couple of models and occasional updates, it does not send any analytics nor data.<p>Features-wise, Pulse local is a complete budgeting app that offers an assistant built on top of a fine-tuned model and thousands of rules embedded in the code itself. I&#x27;m sharing it for free with options to help me continue experimenting with fine-tuning and expanding along this direction.<p>How it works: you import a CSV from any bank, in any currency. When you ask a question, a tuned Qwen3 0.6B model reads it into a structured query, and code, not the model, does the money math against the ledger. A 4B checker model double-checks each money answer; when the two readings disagree, the app says it is not sure instead of guessing. That change took wrong answers from about one in five to 5 in 494 questions across our last three tests. The write-up covers how we test, the designs that failed, and the limits of the claim: <a href=\"https:&#x2F;&#x2F;pulseos.finance&#x2F;pulse-local&#x2F;writing&#x2F;agree-or-not-sure\" rel=\"nofollow\">https:&#x2F;&#x2F;pulseos.finance&#x2F;pulse-local&#x2F;writing&#x2F;agree-or-not-sur...</a><p>The tuned weights are on Hugging Face (PulseOS&#x2F;pulse-local-qwen3-0.6b).<p>Limitations: the first start downloads about 2.9 GB of models. With the checker on, a money answer takes 12 to 14 seconds (you can turn the checker off). Small models can still misread an open-ended question. The app answers in English. Mac only for now; Windows is next.<p>The app is free. An optional Connected mode (Sync Pass, $29&#x2F;year) syncs US banks through Plaid; transactions pass through our server&#x27;s memory and are not stored.<p>Feedback welcome, especially on wrong answers and on questions it should handle but does not.",
+   "title": "Show HN: Pulse Local, a Mac budgeting app whose AI models run on your machine",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://pulseos.finance"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_mooreds",
+    "story_50080007",
+    "front_page"
+   ],
+   "author": "mooreds",
+   "created_at": "2026-10-13T22:46:49Z",
+   "created_at_i": 1791931609,
+   "num_comments": 100,
+   "objectID": "50080007",
+   "points": 190,
+   "story_id": 50080007,
+   "title": "Grace Hopper Celebration Cancelled",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://anitab.org/press-release"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_jslakro",
+    "story_50079865",
+    "front_page"
+   ],
+   "author": "jslakro",
+   "created_at": "2026-10-13T22:33:33Z",
+   "created_at_i": 1791930813,
+   "num_comments": 76,
+   "objectID": "50079865",
+   "points": 182,
+   "story_id": 50079865,
+   "title": "Recreational Programming",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://www.cphiri.dev/presentations/recreational-programming"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_forthwall",
+    "story_50078141",
+    "front_page"
+   ],
+   "author": "forthwall",
+   "created_at": "2026-10-13T20:23:55Z",
+   "created_at_i": 1791923035,
+   "num_comments": 477,
+   "objectID": "50078141",
+   "points": 577,
+   "story_id": 50078141,
+   "story_text": "<a href=\"https:&#x2F;&#x2F;x.com&#x2F;OpenAINewsroom&#x2F;status&#x2F;2110095403198849132\" rel=\"nofollow\">https:&#x2F;&#x2F;x.com&#x2F;OpenAINewsroom&#x2F;status&#x2F;2110095403198849132</a>",
+   "title": "OpenAI engineer arrested in bugging of executive conference room",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://sfstandard.com/2026/10/13/openai-engineer-arrested-alleged-bugging-executive-conference-room/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_talccc",
+    "story_50077020",
+    "show_hn",
+    "front_page"
+   ],
+   "author": "talccc",
+   "created_at": "2026-10-13T19:11:48Z",
+   "created_at_i": 1791918708,
+   "num_comments": 110,
+   "objectID": "50077020",
+   "points": 426,
+   "story_id": 50077020,
+   "story_text": "Guitoro is a free browser guitar using recordings of real instruments. You can strum with your keyboard, mouse, or touchscreen, choose acoustic, classical, electric guitar or bass, and see chord fingering and each stroke. Song practice can be slowed to 20%, and there are free chord tools and tuners. No signup or download.<p>1 minute video demo: <a href=\"https:&#x2F;&#x2F;youtu.be&#x2F;DtcluMLdSgs\" rel=\"nofollow\">https:&#x2F;&#x2F;youtu.be&#x2F;DtcluMLdSgs</a><p>I would love feedback on how the strumming feels and sounds.",
+   "title": "Show HN: Guitoro, a virtual guitar you strum with your keyboard",
+   "updated_at": "2026-10-14T09:29:27Z",
+   "url": "https://guitoro.com/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_vunderba",
+    "story_50074909",
+    "show_hn",
+    "front_page"
+   ],
+   "author": "vunderba",
+   "created_at": "2026-10-13T16:57:57Z",
+   "created_at_i": 1791910677,
+   "num_comments": 73,
+   "objectID": "50074909",
+   "points": 146,
+   "story_id": 50074909,
+   "title": "Show HN: How random are you?",
+   "updated_at": "2026-10-14T09:28:57Z",
+   "url": "https://lab.specr.net/rigged-draw/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_xnx",
+    "story_50074869"
+   ],
+   "author": "xnx",
+   "created_at": "2026-10-13T16:55:47Z",
+   "created_at_i": 1791910547,
+   "num_comments": 50,
+   "objectID": "50074869",
+   "points": 216,
+   "story_id": 50074869,
+   "story_text": "Main thread: <i>Gemini 4 Argon</i> - <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50073879\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50073879</a>",
+   "title": "Gemini 4 Argon for Robotics",
+   "updated_at": "2026-10-14T09:10:43Z",
+   "url": "https://developers.googleblog.com/gemini-4-argon-for-robotics/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_paaloeye",
+    "story_50074289"
+   ],
+   "author": "paaloeye",
+   "created_at": "2026-10-13T16:24:15Z",
+   "created_at_i": 1791908655,
+   "num_comments": 126,
+   "objectID": "50074289",
+   "points": 160,
+   "story_id": 50074289,
+   "title": "Cyberattack halts construction of tunnel between Denmark and Germany",
+   "updated_at": "2026-10-14T09:25:42Z",
+   "url": "https://ua.news/en/world/kiberataka-zupinila-budivnitstvo-tuneliu-mizh-daniieiu-ta-nimechchinoiu-rmf24"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_737max",
+    "story_50073879",
+    "front_page"
+   ],
+   "author": "737max",
+   "created_at": "2026-10-13T16:03:16Z",
+   "created_at_i": 1791907396,
+   "num_comments": 897,
+   "objectID": "50073879",
+   "points": 1292,
+   "story_id": 50073879,
+   "story_text": "See also: <i>Gemini 4 Argon for Robotics</i> - <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50074869\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50074869</a>",
+   "title": "Gemini 4 Argon",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://deepmind.google/models/gemini/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_Philpax",
+    "story_50073633",
+    "front_page"
+   ],
+   "author": "Philpax",
+   "created_at": "2026-10-13T15:49:56Z",
+   "created_at_i": 1791906596,
+   "num_comments": 762,
+   "objectID": "50073633",
+   "points": 766,
+   "story_id": 50073633,
+   "title": "Redesigning source control at Anthropic",
+   "updated_at": "2026-10-14T09:29:27Z",
+   "url": "https://www.anthropic.com/engineering/redesigning-source-control"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_sammy0910",
+    "story_50073221"
+   ],
+   "author": "sammy0910",
+   "created_at": "2026-10-13T15:25:50Z",
+   "created_at_i": 1791905150,
+   "num_comments": 171,
+   "objectID": "50073221",
+   "points": 324,
+   "story_id": 50073221,
+   "title": "I posted to HN, and then my website was flooded with AI bot traffic",
+   "updated_at": "2026-10-14T09:25:42Z",
+   "url": "https://www.sammystraus.com/#i-posted-to-hn-and-then-my-website-was-flooded-with-ai-bot-traffic"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_karakoram",
+    "story_50072994",
+    "front_page"
+   ],
+   "author": "karakoram",
+   "created_at": "2026-10-13T15:12:57Z",
+   "created_at_i": 1791904377,
+   "num_comments": 461,
+   "objectID": "50072994",
+   "points": 307,
+   "story_id": 50072994,
+   "title": "The United Kingdom generates less electricity per person than in the 1970s",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://ourworldindata.org/data-insights/electricity-generation-per-person-in-the-united-kingdom-has-fallen-by-a-third-from-its-early-2000s-peak"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_mjorgers",
+    "story_50072913",
+    "front_page"
+   ],
+   "author": "mjorgers",
+   "created_at": "2026-10-13T15:07:37Z",
+   "created_at_i": 1791904057,
+   "num_comments": 185,
+   "objectID": "50072913",
+   "points": 437,
+   "story_id": 50072913,
+   "title": "Thunderbird for iOS",
+   "updated_at": "2026-10-14T09:24:44Z",
+   "url": "https://blog.thunderbird.net/2026/10/thunderbird-for-ios-a-first-look-at-the-native-iphone-email-app-in-development/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_ivell",
+    "story_50072286"
+   ],
+   "author": "ivell",
+   "created_at": "2026-10-13T14:26:08Z",
+   "created_at_i": 1791901568,
+   "num_comments": 474,
+   "objectID": "50072286",
+   "points": 273,
+   "story_id": 50072286,
+   "story_text": "<a href=\"https:&#x2F;&#x2F;www.apple.com&#x2F;safari&#x2F;switch&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;www.apple.com&#x2F;safari&#x2F;switch&#x2F;</a>",
+   "title": "Apple's new 'Switch to Safari' campaign details why you should ditch Chrome",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://9to5mac.com/2026/10/12/apples-new-switch-to-safari-campaign-details-why-you-should-ditch-chrome/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_kkukshtel",
+    "story_50072120",
+    "front_page"
+   ],
+   "author": "kkukshtel",
+   "created_at": "2026-10-13T14:14:23Z",
+   "created_at_i": 1791900863,
+   "num_comments": 73,
+   "objectID": "50072120",
+   "points": 149,
+   "story_id": 50072120,
+   "title": "How to engineer an AI harness for game development",
+   "updated_at": "2026-10-14T09:25:12Z",
+   "url": "https://kylekukshtel.com/ai-harness-engineering-game-development-claude-code"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_corvad",
+    "story_50071310"
+   ],
+   "author": "corvad",
+   "created_at": "2026-10-13T13:21:35Z",
+   "created_at_i": 1791897695,
+   "num_comments": 618,
+   "objectID": "50071310",
+   "points": 333,
+   "story_id": 50071310,
+   "title": "New Apple TV 4K",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://www.apple.com/newsroom/2026/10/apple-unveils-the-new-apple-tv-4k/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_etothet",
+    "story_50071017",
+    "front_page"
+   ],
+   "author": "etothet",
+   "created_at": "2026-10-13T13:02:12Z",
+   "created_at_i": 1791896532,
+   "num_comments": 850,
+   "objectID": "50071017",
+   "points": 726,
+   "story_id": 50071017,
+   "title": "Apple HomeView",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://www.apple.com/apple-homeview/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_acossta",
+    "story_50070593"
+   ],
+   "author": "acossta",
+   "created_at": "2026-10-13T12:26:36Z",
+   "created_at_i": 1791894396,
+   "num_comments": 97,
+   "objectID": "50070593",
+   "points": 246,
+   "story_id": 50070593,
+   "title": "A Dynamic and Distributed Virtual GPU Cloud Built on Idle Apple Silicon Devices",
+   "updated_at": "2026-10-14T08:19:13Z",
+   "url": "https://machinelearning.apple.com/research/distributed-gpu-cloud"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_recvonline",
+    "story_50070302",
+    "front_page"
+   ],
+   "author": "recvonline",
+   "created_at": "2026-10-13T12:00:42Z",
+   "created_at_i": 1791892842,
+   "num_comments": 301,
+   "objectID": "50070302",
+   "points": 709,
+   "story_id": 50070302,
+   "title": "Firefox Enterprise",
+   "updated_at": "2026-10-14T09:29:42Z",
+   "url": "https://www.firefox.com/en-US/enterprise/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_surprisetalk",
+    "story_50070287"
+   ],
+   "author": "surprisetalk",
+   "created_at": "2026-10-13T12:00:04Z",
+   "created_at_i": 1791892804,
+   "num_comments": 71,
+   "objectID": "50070287",
+   "points": 123,
+   "story_id": 50070287,
+   "title": "A Visual Intro to Complex Numbers",
+   "updated_at": "2026-10-14T09:05:13Z",
+   "url": "https://photonlines.substack.com/p/a-visual-intro-to-complex-numbers"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_amrrs",
+    "story_50069971"
+   ],
+   "author": "amrrs",
+   "created_at": "2026-10-13T11:27:14Z",
+   "created_at_i": 1791890834,
+   "num_comments": 94,
+   "objectID": "50069971",
+   "points": 412,
+   "story_id": 50069971,
+   "title": "We turned EmbeddingGemma 2 into a speech-to-text model",
+   "updated_at": "2026-10-14T09:28:27Z",
+   "url": "https://eg2.haku.sh/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_yanis_t",
+    "story_50069942"
+   ],
+   "author": "yanis_t",
+   "created_at": "2026-10-13T11:24:08Z",
+   "created_at_i": 1791890648,
+   "num_comments": 24,
+   "objectID": "50069942",
+   "points": 145,
+   "story_id": 50069942,
+   "title": "Character.ai Files for Bankruptcy",
+   "updated_at": "2026-10-14T07:02:42Z",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1009802/character-ai-files-for-bankruptcy-disney"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_formerly_proven",
+    "story_50069499",
+    "front_page"
+   ],
+   "author": "formerly_proven",
+   "created_at": "2026-10-13T10:27:00Z",
+   "created_at_i": 1791887220,
+   "num_comments": 402,
+   "objectID": "50069499",
+   "points": 720,
+   "story_id": 50069499,
+   "title": "11 year old unsoundness bugs found in Rust borrow checker",
+   "updated_at": "2026-10-14T09:25:42Z",
+   "url": "https://github.com/rust-lang/rust/issues/164250"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_janpmz",
+    "story_50069337",
+    "show_hn"
+   ],
+   "author": "janpmz",
+   "created_at": "2026-10-13T10:08:34Z",
+   "created_at_i": 1791886114,
+   "num_comments": 84,
+   "objectID": "50069337",
+   "points": 162,
+   "story_id": 50069337,
+   "title": "Show HN: Use your OpenAI subscription to create audiobooks",
+   "updated_at": "2026-10-14T08:59:12Z",
+   "url": "https://pdftomp3.com/connect-ai/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_helsinkiandrew",
+    "story_50069329"
+   ],
+   "author": "helsinkiandrew",
+   "created_at": "2026-10-13T10:08:00Z",
+   "created_at_i": 1791886080,
+   "num_comments": 250,
+   "objectID": "50069329",
+   "points": 450,
+   "story_id": 50069329,
+   "title": "CFTC Staff Were Told to Retract Analysis of Suspicious Oil Trades",
+   "updated_at": "2026-10-14T09:24:44Z",
+   "url": "https://www.bloomberg.com/news/features/2026-10-13/cftc-staff-told-to-retract-analysis-of-suspicious-oil-trades-on-iran"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_HatchedLake721",
+    "story_50069318"
+   ],
+   "author": "HatchedLake721",
+   "created_at": "2026-10-13T10:07:03Z",
+   "created_at_i": 1791886023,
+   "num_comments": 111,
+   "objectID": "50069318",
+   "points": 117,
+   "story_id": 50069318,
+   "title": "AWS Lambda Web Functions",
+   "updated_at": "2026-10-14T09:19:12Z",
+   "url": "https://aws.amazon.com/blogs/aws/announcing-aws-lambda-web-functions-for-fast-consistent-web-app-performance-anywhere/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_ilreb",
+    "story_50068946"
+   ],
+   "author": "ilreb",
+   "created_at": "2026-10-13T09:25:10Z",
+   "created_at_i": 1791883510,
+   "num_comments": 208,
+   "objectID": "50068946",
+   "points": 103,
+   "story_id": 50068946,
+   "title": "Were software engineers blue-collar workers all along?",
+   "updated_at": "2026-10-14T09:28:57Z",
+   "url": "https://ptrbrynt.com/posts/were-we-blue-collar-workers-all-along"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_qwertox",
+    "story_50068508"
+   ],
+   "author": "qwertox",
+   "created_at": "2026-10-13T08:34:12Z",
+   "created_at_i": 1791880452,
+   "num_comments": 2,
+   "objectID": "50068508",
+   "points": 110,
+   "story_id": 50068508,
+   "title": "Crypto thieves sell hardware wallets with secret eSIM",
+   "updated_at": "2026-10-13T19:27:11Z",
+   "url": "https://www.heise.de/en/news/Crypto-thieves-sell-hardware-wallets-with-secret-eSIM-11485188.html"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_nryoo",
+    "story_50068036"
+   ],
+   "author": "nryoo",
+   "created_at": "2026-10-13T07:28:34Z",
+   "created_at_i": 1791876514,
+   "num_comments": 278,
+   "objectID": "50068036",
+   "points": 323,
+   "story_id": 50068036,
+   "story_text": "<a href=\"https:&#x2F;&#x2F;www.theverge.com&#x2F;ai-artificial-intelligence&#x2F;1009802&#x2F;character-ai-files-for-bankruptcy-disney\" rel=\"nofollow\">https:&#x2F;&#x2F;www.theverge.com&#x2F;ai-artificial-intelligence&#x2F;1009802&#x2F;...</a> <a href=\"https:&#x2F;&#x2F;techcrunch.com&#x2F;2026&#x2F;10&#x2F;13&#x2F;just-5-years-in-interactive-chatbot-platform-character-ai-files-for-bankruptcy&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;techcrunch.com&#x2F;2026&#x2F;10&#x2F;13&#x2F;just-5-years-in-interactiv...</a> <a href=\"https:&#x2F;&#x2F;www.reuters.com&#x2F;legal&#x2F;litigation&#x2F;characterai-files-bankruptcy-agrees-sell-some-assets-disney-20-million-2026-10-13&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;www.reuters.com&#x2F;legal&#x2F;litigation&#x2F;characterai-files-b...</a> <a href=\"https:&#x2F;&#x2F;variety.com&#x2F;2026&#x2F;biz&#x2F;news&#x2F;disney-bids-on-character-ai-assets-chapter-11-bankruptcy-1236909984&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;variety.com&#x2F;2026&#x2F;biz&#x2F;news&#x2F;disney-bids-on-character-a...</a>",
+   "title": "Character.ai has initiated voluntary Chapter 11 bankruptcy",
+   "updated_at": "2026-10-14T09:10:43Z",
+   "url": "https://blog.character.ai/an-update-on-character-ai/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_benbreen",
+    "story_50067414"
+   ],
+   "author": "benbreen",
+   "created_at": "2026-10-13T06:02:51Z",
+   "created_at_i": 1791871371,
+   "num_comments": 89,
+   "objectID": "50067414",
+   "points": 373,
+   "story_id": 50067414,
+   "title": "Hittite royal archive found in Turkey",
+   "updated_at": "2026-10-14T09:26:12Z",
+   "url": "https://www.thehistoryblog.com/archives/77107"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_novaRom",
+    "story_50067356"
+   ],
+   "author": "novaRom",
+   "created_at": "2026-10-13T05:57:32Z",
+   "created_at_i": 1791871052,
+   "num_comments": 125,
+   "objectID": "50067356",
+   "points": 112,
+   "story_id": 50067356,
+   "title": "Threat of AI share crash puts world financial stability at risk, says IMF",
+   "updated_at": "2026-10-14T08:56:27Z",
+   "url": "https://www.theguardian.com/business/2026/oct/13/ai-share-crash-risk-global-imf-debt-corrowing-cyber-attacks"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_mochomocha",
+    "story_50065932"
+   ],
+   "author": "mochomocha",
+   "created_at": "2026-10-13T02:46:43Z",
+   "created_at_i": 1791859603,
+   "num_comments": 159,
+   "objectID": "50065932",
+   "points": 241,
+   "story_id": 50065932,
+   "title": "A look at the math that OpenAI claims computes faster Fourier transforms",
+   "updated_at": "2026-10-14T09:08:27Z",
+   "url": "https://www.argmin.net/p/faster-fourier-transforms"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_jonahx",
+    "story_50065892"
+   ],
+   "author": "jonahx",
+   "created_at": "2026-10-13T02:39:35Z",
+   "created_at_i": 1791859175,
+   "num_comments": 186,
+   "objectID": "50065892",
+   "points": 176,
+   "story_id": 50065892,
+   "title": "Leaving Tech",
+   "updated_at": "2026-10-14T08:23:28Z",
+   "url": "https://ryanbigg.com/2026/10/leaving-tech"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_mushstory",
+    "story_50065805"
+   ],
+   "author": "mushstory",
+   "created_at": "2026-10-13T02:25:00Z",
+   "created_at_i": 1791858300,
+   "num_comments": 153,
+   "objectID": "50065805",
+   "points": 156,
+   "story_id": 50065805,
+   "title": "China Overtakes U.S. For First Time as Top Spender on R&D in 2024",
+   "updated_at": "2026-10-14T08:58:12Z",
+   "url": "https://japannews.yomiuri.co.jp/science-nature/science/20260908-347742/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_soheilpro",
+    "story_50065713"
+   ],
+   "author": "soheilpro",
+   "created_at": "2026-10-13T02:09:19Z",
+   "created_at_i": 1791857359,
+   "num_comments": 71,
+   "objectID": "50065713",
+   "points": 102,
+   "story_id": 50065713,
+   "title": "The Dock on Mac, from OS 10 to macOS 27",
+   "updated_at": "2026-10-14T09:05:44Z",
+   "url": "https://blog.jim-nielsen.com/2026/macos-dock-icons-over-time/"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_sbulaev",
+    "story_50065692"
+   ],
+   "author": "sbulaev",
+   "created_at": "2026-10-13T02:07:08Z",
+   "created_at_i": 1791857228,
+   "num_comments": 138,
+   "objectID": "50065692",
+   "points": 275,
+   "story_id": 50065692,
+   "title": "AI models can provably hide arbitrary capabilities",
+   "updated_at": "2026-10-14T08:34:28Z",
+   "url": "https://arxiv.org/abs/2610.13928"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_bherbruck",
+    "story_50064840",
+    "show_hn"
+   ],
+   "author": "bherbruck",
+   "created_at": "2026-10-13T00:11:04Z",
+   "created_at_i": 1791850264,
+   "num_comments": 50,
+   "objectID": "50064840",
+   "points": 135,
+   "story_id": 50064840,
+   "title": "Show HN: SolidCraft \u2013 Open-Source Parametric CAD in Rust (With MCP Support)",
+   "updated_at": "2026-10-14T09:21:29Z",
+   "url": "https://github.com/bherbruck/solidcraft"
+  },
+  {
+   "_tags": [
+    "story",
+    "author_arunc",
+    "story_50064536"
+   ],
+   "author": "arunc",
+   "created_at": "2026-10-12T23:34:22Z",
+   "created_at_i": 1791848062,
+   "num_comments": 127,
+   "objectID": "50064536",
+   "points": 174,
+   "story_id": 50064536,
+   "story_text": "<a href=\"https:&#x2F;&#x2F;pmc.ncbi.nlm.nih.gov&#x2F;articles&#x2F;PMC13634082&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;pmc.ncbi.nlm.nih.gov&#x2F;articles&#x2F;PMC13634082&#x2F;</a>",
+   "title": "Blood cells from 80-year-old donor become stem cells with molecular age under 20",
+   "updated_at": "2026-10-14T09:04:14Z",
+   "url": "https://doi.org/10.1111/acel.70751"
+  }
+ ],
+ "hitsPerPage": 1000,
+ "nbHits": 273,
+ "nbPages": 1,
+ "page": 0,
+ "params": "tags=story&numericFilters=points%3E%3D100%2Ccreated_at_i%3E1791365397&hitsPerPage=1000&advancedSyntax=true&analyticsTags=backend",
+ "processingTimeMS": 2,
+ "processingTimingsMS": {
+  "_request": {
+   "roundTrip": 14
+  },
+  "afterFetch": {
+   "format": {
+    "highlighting": 3,
+    "total": 5
+   },
+   "merge": {
+    "mergeLoop": {
+     "total": 1
+    },
+    "total": 1
+   },
+   "total": 1
+  },
+  "total": 2
+ },
+ "query": "",
+ "serverTimeMS": 8
+}
