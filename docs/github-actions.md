@@ -6,11 +6,13 @@ yerine geçer; ikisini birlikte açma, yoksa durum iki yerde ayrı ayrı ilerler
 
 | Tetik | Zaman | Komut |
 |---|---|---|
-| `schedule` | Pazartesi 07:00 UTC (10:00 İstanbul) | `agent run` (bu hafta zaten çalışıldıysa hemen çıkar) |
-| `schedule` | Her gün 06:00 UTC (09:00 İstanbul) | `agent daily` |
+| `schedule` | Pazartesi 07:17 UTC (10:17 İstanbul) | `agent run` (bu hafta zaten çalışıldıysa hemen çıkar) |
+| `schedule` | Her gün 06:23 UTC (09:23 İstanbul) | `agent daily` |
 | `workflow_dispatch` | Elle (Actions → agent → Run workflow) | `run`, `run --dry`, `daily`, `status` ya da `telegram test` |
 
-GitHub, zamanlanmış işleri yoğun saatlerde birkaç dakika ile bir saat kadar geciktirebilir. Repoda 60 gün
+GitHub, zamanlanmış işleri yoğun saatlerde saatlerce geciktirebilir ya da hiç başlatmayabilir; en yoğun an
+tam saat başı olduğu için dakikalar bilerek kaydırıldı. Bir koşu gelmezse Actions → agent → Run workflow ile
+elle başlatılır (`run` bu hafta zaten çalışıldıysa hemen çıkar, iki kez çalıştırmak zararsızdır). Repoda 60 gün
 hiç etkinlik olmazsa zamanlanmış iş kendiliğinden durur; Actions sekmesinden yeniden açılır.
 
 ## Durum nerede saklanıyor
